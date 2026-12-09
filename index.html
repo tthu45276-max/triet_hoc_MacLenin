@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc Nghiệm Triết Học Mác - Lênin</title>
+  <style>
+    :root {
+      --bg: #fff8fb;
+      --card: #ffffff;
+      --text: #2b1922;
+      --muted: #6e515e;
+      --accent: #d63384;
+      --accent-dark: #a61e63;
+      --border: #f3d2e2;
+      --wrong-bg: #ffd6e7;
+      --wrong-border: #ff4d94;
+      --wrong-text: #8f003b;
+      --right-bg: #e6f9ee;
+      --right-border: #28a745;
+      --right-text: #155724;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 72px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffe3ef, #fff);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(214, 51, 132, 0.08);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      color: var(--accent-dark);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 0.92rem;
+      border-radius: 10px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    select {
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: #fff0f6;
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      background: #ffe0ed;
+    }
+
+    .summary-banner {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--wrong-border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(255, 77, 148, 0.15);
+    }
+
+    .summary-banner.show {
+      display: block;
+    }
+
+    .score-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .question-card.wrong-card {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      box-shadow: 0 6px 18px rgba(255, 77, 148, 0.25);
+    }
+
+    .question-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .question-card.wrong-card .question-meta {
+      color: var(--wrong-text);
+    }
+
+    .question-text {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #ecd6e2;
+      background: #fff;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .option-label:hover {
+      background: #fff3f8;
+      border-color: #f0a8cb;
+    }
+
+    .question-card.wrong-card .option-label {
+      background: #ffeaf3;
+      border-color: #ff85b5;
+    }
+
+    .option-label.user-wrong {
+      background: #ff9ec7 !important;
+      border: 2px solid #d60057 !important;
+      color: #5c0026;
+      font-weight: 700;
+    }
+
+    .option-label.correct-choice {
+      background: var(--right-bg) !important;
+      border: 2px solid var(--right-border) !important;
+      color: var(--right-text);
+      font-weight: 700;
+    }
+
+    input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .feedback.wrong {
+      display: block;
+      background: #ffbad6;
+      color: var(--wrong-text);
+      border: 1px solid #ff4d94;
+      font-weight: 600;
+    }
+
+    .feedback.right {
+      display: block;
+      background: var(--right-bg);
+      color: var(--right-text);
+      border: 1px solid var(--right-border);
+      font-weight: 600;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ôn Tập Trắc Nghiệm Triết Học Mác - Lênin</h1>
+      <p>Chọn 1 đáp án đúng trong 4 lựa chọn cho mỗi câu. Sau khi nộp bài, các câu làm sai sẽ được làm nổi bật màu hồng.</p>
+    </header>
+
+    <div class="controls">
+      <div class="control-group">
+        <select id="chapterFilter" aria-label="Chọn chương">
+          <option value="ALL">Tất cả (400 câu)</option>
+          <option value="CH1">Chương 1: Khái luận Triết học (100 câu)</option>
+          <option value="CH2">Chương 2: Chủ nghĩa duy vật biện chứng (200 câu)</option>
+          <option value="CH3">Chương 3: Chủ nghĩa duy vật lịch sử (200 câu)</option>
+        </select>
+        <select id="modeFilter" aria-label="Chế độ hiển thị">
+          <option value="ORDER">Giữ đúng thứ tự câu hỏi</option>
+          <option value="SHUFFLE">Đảo ngẫu nhiên câu hỏi</option>
+        </select>
+        <button class="btn-secondary" id="resetBtn" type="button">Làm lại</button>
+      </div>
+      <div class="control-group">
+        <span id="answeredCount" style="font-size:0.9rem;color:var(--muted);font-weight:600;">Đã chọn: 0</span>
+        <button class="btn-primary" id="submitTopBtn" type="button">Nộp bài</button>
+      </div>
+    </div>
+
+    <div class="summary-banner" id="summaryBanner">
+      <div class="score-title" id="scoreTitle"></div>
+      <div id="scoreDetail"></div>
+      <div class="filter-tabs">
+        <button class="btn-secondary" type="button" id="showAllBtn">Hiện tất cả câu</button>
+        <button class="btn-secondary" type="button" id="showWrongOnlyBtn" style="background:#ffd6e7;border-color:#ff4d94;color:#8f003b;">Chỉ xem câu sai (màu hồng)</button>
+      </div>
+    </div>
+
+    <main id="quizContainer"></main>
+
+    <div class="footer-actions">
+      <button class="btn-primary" id="submitBottomBtn" type="button" style="padding:12px 28px;font-size:1rem;">Nộp bài &amp; Xem câu sai màu hồng</button>
+    </div>
+  </div>
+
+  <script>
+    const RAW_DATA = [
+      ["CH1", "Câu 1. Triết học ra đời ở phương Đông và phương Tây vào khoảng thời gian nào?", "Thế kỷ VIII - thế kỷ VI trước Công nguyên"],
+      ["CH1", "Câu 2. Nguồn gốc ra đời của Triết học là gì?", "Nguồn gốc nhận thức và nguồn gốc xã hội"],
+      ["CH1", "Câu 3. Đâu là hình thức tư duy lý luận đầu tiên trong lịch sử tư tưởng nhân loại?", "Tư duy triết học"],
+      ["CH1", "Câu 4. Vì sao tri thức triết học không thể thay thế tri thức của các khoa học cụ thể?", "Vì triết học khái quát những quy luật chung nhất, còn khoa học cụ thể nghiên cứu những lĩnh vực xác định"],
+      ["CH1", "Câu 5. Đặc điểm nào phân biệt triết học với tư duy huyền thoại về phương thức giải thích thế giới?", "Sử dụng lý tính, khái quát và lập luận có tính hệ thống"],
+      ["CH1", "Câu 6. Triết học được xem là hạt nhân lý luận của hình thức nào?", "Thế giới quan"],
+      ["CH1", "Câu 7: Hình thức thế giới quan xuất hiện sớm, trong đó các yếu tố hiện thực và tưởng tượng, tự nhiên và siêu nhiên hòa quyện với nhau là gì?", "Thế giới quan huyền thoại"],
+      ["CH1", "Câu 8. Chọn phương án đúng nhất điền vào chỗ trống: “Triết học là ............ quan điểm lý luận chung nhất về thế giới và vị trí con người trong thế giới đó, là khoa học về những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy”.", "Hệ thống"],
+      ["CH1", "Câu 9. Triết học Mác - Lênin có mấy chức năng cơ bản?", "2"],
+      ["CH1", "Câu 10. Khái niệm Triết học ở Trung Quốc có nghĩa là gì?", "Là sự truy tìm bản chất của đối tượng nhận thức, thường là con người, xã hội, vũ trụ và tư tưởng"],
+      ["CH1", "Câu 11. Khái niệm Triết học ở Ấn Độ có nghĩa là gì?", "Là tri thức dựa trên lý trí, là con đường suy ngẫm để dẫn dắt con người đến với lẽ phải"],
+      ["CH1", "Câu 12. Khái niệm Triết học ở Hy Lạp có nghĩa là gì?", "Là yêu mến sự thông thái, giải thích vũ trụ, định hướng nhận thức và hành vi, nhấn mạnh khát vọng tìm kiếm chân lý của con người"],
+      ["CH1", "Câu 13. Theo quan điểm của Triết học Mác - Lênin vấn đề cơ bản của triết học là gì?", "Vấn đề mối quan hệ giữa tư duy và tồn tại"],
+      ["CH1", "Câu 14. Triết học Mác - Lênin có chức năng gì?", "Chức năng thế giới quan và phương pháp luận"],
+      ["CH1", "Câu 15. Theo quan điểm của triết học Mác - Lênin, thế giới quan được hiểu ngắn gọn là gì?", "Hệ thống quan điểm của con người về thế giới"],
+      ["CH1", "Câu 16. Hạt nhân lý luận của thế giới quan là gì?", "Các quan điểm triết học"],
+      ["CH1", "Câu 17. Chọn phương án đúng nhất điền vào chỗ trống: “…………... là khái niệm triết học chỉ hệ thống các tri thức, quan điểm, tình cảm, niềm tin, lý tưởng xác định về thế giới và về vị trí của con người (bao hàm cả cá nhân, xã hội và nhân loại) trong thế giới đó”?", "Thế giới quan"],
+      ["CH1", "Câu 18. Thế giới quan có những hình thức chủ yếu nào?", "Thế giới quan huyền thoại, thế giới quan tôn giáo và thế giới quan triết học"],
+      ["CH1", "Câu 19. Các thành phần chủ yếu của thế giới quan là gì?", "Tri thức, niềm tin và lý tưởng"],
+      ["CH1", "Câu 20. Yếu tố nào là cơ sở trực tiếp hình thành thế giới quan?", "Tri thức"],
+      ["CH1", "Câu 21. Thế giới quan chung nhất, phổ biến nhất, được sử dụng trong mọi ngành khoa học và trong toàn bộ đời sống xã hội là gì?", "Thế giới quan triết học"],
+      ["CH1", "Câu 22. Vì sao triết học là hạt nhân của thế giới quan?", "Vì triết học chính là thế giới quan, là thành phần quan trọng, giữ vai trò nhân tố cốt lõi, có ảnh hưởng và chi phối các hình thức thế giới quan khác"],
+      ["CH1", "Câu 23. Thế giới quan có vai trò đặc biệt quan trọng vì sao?", "Thế giới quan quyết định cách con người nhìn nhận, đánh giá và định hướng hành động trong cuộc sống"],
+      ["CH1", "Câu 24. Theo Ph. Ăngghen, vấn đề cơ bản của triết học là vấn đề gì?", "Quan hệ giữa tư duy và tồn tại"],
+      ["CH1", "Câu 25. Vấn đề cơ bản của triết học có mấy mặt?", "2"],
+      ["CH1", "Câu 26. Đâu là mặt thứ nhất trong vấn đề cơ bản của triết học?", "Giữa ý thức và vật chất thì cái nào có trước, cái nào có sau, cái nào quyết định cái nào?"],
+      ["CH1", "Câu 27. Những đại biểu khẳng định rằng vật chất, giới tự nhiên là cái có trước và quyết định ý thức của con người, thuộc trường phái triết học nào?", "Chủ nghĩa duy vật"],
+      ["CH1", "Câu 28. Những đại biểu thừa nhận ý thức, tinh thần, ý niệm, cảm giác là cái có trước giới tự nhiên (vật chất), thuộc trường phái triết học nào?", "Chủ nghĩa duy tâm"],
+      ["CH1", "Câu 29. Chủ nghĩa duy tâm gồm những phái nào?", "Chủ nghĩa duy tâm chủ quan và chủ nghĩa duy tâm khách quan"],
+      ["CH1", "Câu 30. Chủ nghĩa duy vật được thể hiện dưới những hình thức cơ bản nào?", "Chủ nghĩa duy vật chất phác, chủ nghĩa duy vật siêu hình và chủ nghĩa duy vật biện chứng"],
+      ["CH1", "Câu 31. Những nhà triết học giải thích thế giới bằng cả hai bản nguyên vật chất và tinh thần, xem vật chất và tinh thần là hai bản nguyên có thể cùng quyết định nguồn gốc và sự vận động của thế giới, thuộc về phái triết học nào?", "Nhị nguyên luận"],
+      ["CH1", "Câu 32. Học thuyết triết học nào chỉ thừa nhận một trong hai thực thể (hoặc vật chất hoặc tinh thần) là bản nguyên của thế giới?", "Nhất nguyên luận"],
+      ["CH1", "Câu 33. Học thuyết triết học nào cuối cùng mang tham vọng muốn triết học đóng vai trò là “khoa học của mọi khoa học”?", "Triết học Hêghen"],
+      ["CH1", "Câu 34. Quan điểm của chủ nghĩa duy tâm chủ quan về ý thức là quan điểm như thế nào?", "Thừa nhận tính thứ nhất của ý thức nhưng đó là ý thức của con người"],
+      ["CH1", "Câu 35. Tác phẩm “Bút ký triết học” là của ai?", "V.I. Lênin"],
+      ["CH1", "Câu 36. Tác phẩm “Nhà nước và cách mạng” là của ai?", "V.I. Lênin"],
+      ["CH1", "Câu 37. Lập trường triết học nào khẳng định vật chất có trước và quyết định ý thức?", "Chủ nghĩa duy vật"],
+      ["CH1", "Câu 38. Mọi sự vật, hiện tượng chỉ là “phức hợp những cảm giác” là quan niệm của trường phái triết học nào?", "Chủ nghĩa duy tâm chủ quan"],
+      ["CH1", "Câu 39. Hệ thống triết học nào cho rằng vận động của tự nhiên và lịch sử chỉ là sự tha hóa từ sự vận động của ý niệm tuyệt đối?", "Chủ nghĩa duy tâm khách quan"],
+      ["CH1", "Câu 40. Trong lịch sử phát triển của chủ nghĩa duy vật, hình thức nào được xem là phát triển cao nhất?", "Chủ nghĩa duy vật biện chứng"],
+      ["CH1", "Câu 41. Điểm chung trong quan niệm về vật chất của chủ nghĩa duy vật thời cổ đại là gì?", "Đồng nhất vật chất với vật thể cụ thể"],
+      ["CH1", "Câu 42. Vì sao những kết luận của các nhà triết học duy vật thời kỳ cổ đại về thế giới còn ngây thơ, chất phác?", "Nhận thức của họ mang nặng tính trực quan, ngây thơ"],
+      ["CH1", "Câu 43. Ưu điểm của chủ nghĩa duy vật chất phác trong quan niệm về vật chất là gì?", "Xuất phát từ giới tự nhiên để giải thích cho giới tự nhiên"],
+      ["CH1", "Câu 44. Xét về đối tượng nghiên cứu, triết học khác các khoa học cụ thể ở điểm chủ yếu nào?", "Nghiên cứu những quy luật chung nhất của tự nhiên, xã hội và tư duy"],
+      ["CH1", "Câu 45. Nhóm nào gồm các đại biểu của chủ nghĩa duy tâm chủ quan?", "Béccli và Hium"],
+      ["CH1", "Câu 46. Nhóm nào gồm các đại biểu của chủ nghĩa duy tâm khách quan?", "Platôn và Hêghen"],
+      ["CH1", "Câu 47. Nhóm nào gồm hai đại biểu thường được xếp vào thuyết bất khả tri trong lịch sử triết học?", "Hium và Cantơ"],
+      ["CH1", "Câu 48. Chủ nghĩa duy vật siêu hình xuất hiện vào khoảng thời gian nào?", "Từ thế kỷ XV đến thế kỷ XVIII"],
+      ["CH1", "Câu 49. Đặc điểm nổi bật của chủ nghĩa duy vật siêu hình là gì?", "Chịu sự tác động mạnh mẽ của phương pháp tư duy siêu hình, cơ giới; xem thế giới như một cỗ máy khổng lồ tồn tại biệt lập và tĩnh tại"],
+      ["CH1", "Câu 50. Học thuyết nào khẳng định khả năng nhận thức được thế giới của con người?", "Học thuyết khả tri"],
+      ["CH1", "Câu 51. Học thuyết nào phủ nhận khả năng con người nhận thức được bản chất của thế giới?", "Học thuyết bất khả tri"],
+      ["CH1", "Câu 52. Bộ phận lý luận giữ vai trò là thế giới quan và phương pháp luận chung của chủ nghĩa Mác - Lênin là gì?", "Triết học Mác - Lênin"],
+      ["CH1", "Câu 53. Phương pháp nhận thức đối tượng ở trạng thái cô lập, tách rời, tĩnh tại và chỉ thừa nhận sự biến đổi về lượng là phương pháp nào?", "Phương pháp siêu hình"],
+      ["CH1", "Câu 54. Phương pháp nhận thức đối tượng trong mối liên hệ phổ biến, sự tác động qua lại, ràng buộc lẫn nhau và trong quá trình vận động, phát triển không ngừng là phương pháp nào?", "Phương pháp biện chứng"],
+      ["CH1", "Câu 55. Phương pháp xem xét các vấn đề được ví như “Chỉ nhìn thấy cây mà không thấy rừng” được hiểu là phương pháp nào?", "Siêu hình"],
+      ["CH1", "Câu 56. Phương pháp xem xét các vấn đề được ví như “không những nhìn thấy cây mà còn thấy cả rừng” được hiểu là phương pháp nào?", "Biện chứng"],
+      ["CH1", "Câu 57. Phép biện chứng tự phát xuất hiện ở thời kỳ nào?", "Thời kỳ cổ đại"],
+      ["CH1", "Câu 58. Người khởi đầu triết học cổ điển Đức là ai?", "Cantơ"],
+      ["CH1", "Câu 59. Nhà triết học nào xây dựng hệ thống phép biện chứng duy tâm phát triển cao trong triết học cổ điển Đức?", "Hêghen"],
+      ["CH1", "Câu 60. Phép biện chứng duy vật do ai xây dựng?", "Mác và Ph. Ăngghen"],
+      ["CH1", "Câu 61. Phép biện chứng duy vật do ai phát triển?", "V.I. Lênin và các nhà triết học hậu thế"],
+      ["CH1", "Câu 62. Nội dung chủ yếu của bước ngoặt cách mạng trong triết học do C. Mác và Ph. Ăngghen thực hiện trong nghiên cứu lịch sử xã hội là gì?", "Sáng tạo ra chủ nghĩa duy vật lịch sử"],
+      ["CH1", "Câu 63. Hai khái niệm triết học và thế giới quan được hiểu như thế nào là đúng?", "Triết học không phải là toàn bộ thế giới quan mà chỉ là hạt nhân lý luận chung nhất của thế giới quan"],
+      ["CH1", "Câu 64. C. Mác và Ph. Ăngghen đã sáng tạo ra điều gì?", "Chủ nghĩa duy vật biện chứng"],
+      ["CH1", "Câu 65. Một sinh viên cho rằng chỉ cần học triết học là đủ để thiết kế một cây cầu an toàn. Nhận xét nào phù hợp?", "Sai vì cần tri thức kỹ thuật chuyên ngành cùng sự định hướng phương pháp luận"],
+      ["CH1", "Câu 66. Điểm chung về lập trường giữa chủ nghĩa duy tâm chủ quan và chủ nghĩa duy tâm khách quan là gì?", "Đều thừa nhận tinh thần, ý thức là cái có trước và quyết định vật chất"],
+      ["CH1", "Câu 67. Khi đánh giá một chính sách, nhóm nghiên cứu xuất phát từ số liệu thực tế rồi đề xuất giải pháp có thể thực hiện. Cách làm này phù hợp với yêu cầu nào?", "Thống nhất tính khách quan với sự chủ động của con người"],
+      ["CH1", "Câu 68. Môn khoa học nào sau đây không thuộc chủ nghĩa Mác - Lênin?", "Lịch sử Đảng Cộng sản Việt Nam"],
+      ["CH1", "Câu 69. Bộ phận nào của chủ nghĩa Mác - Lênin nghiên cứu những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy?", "Triết học Mác - Lênin"],
+      ["CH1", "Câu 70. Sự hình thành và phát triển triết học Mác do C. Mác và Ph. Ăngghen thực hiện trong giai đoạn 1841-1895 được chia thành mấy thời kỳ chủ yếu?", "3 thời kỳ"],
+      ["CH1", "Câu 71. Hoạt động bảo vệ và phát triển triết học Mác của V.I. Lênin trong giai đoạn 1893-1924 được chia thành mấy thời kỳ chủ yếu?", "3 thời kỳ"],
+      ["CH1", "Câu 72. Nội dung nào sau đây không phải là điều kiện, tiền đề khách quan của sự ra đời Triết học Mác?", "Tài năng, phẩm chất của C. Mác và Ph. Ăngghen"],
+      ["CH1", "Câu 73. C. Mác và Ph. Ăngghen trực tiếp kế thừa những yếu tố tích cực nào của triết học cổ điển Đức?", "Thế giới quan duy vật của L. Phoiơbắc và phép biện chứng của Hêghen"],
+      ["CH1", "Câu 74. Chủ nghĩa Mác ra đời vào giai đoạn nào?", "Những năm 40 của thế kỷ XIX"],
+      ["CH1", "Câu 75. C. Mác chỉ ra đâu là hạt nhân hợp lý trong triết học Hêghen?", "Phép biện chứng"],
+      ["CH1", "Câu 76. Quan điểm nào của L. Phoiơbắc đã ảnh hưởng đến lập trường thế giới quan của C. Mác?", "Chủ nghĩa duy vật, vô thần"],
+      ["CH1", "Câu 77. Ai là người kế thừa và phát triển chủ nghĩa Mác trong giai đoạn chủ nghĩa đế quốc?", "V.I. Lênin"],
+      ["CH1", "Câu 78. Triết học Mác - Lênin là gì?", "Là hệ thống quan điểm duy vật biện chứng về tự nhiên, xã hội và tư duy; là thế giới quan và phương pháp luận khoa học, cách mạng của giai cấp công nhân và nhân dân lao động"],
+      ["CH1", "Câu 79. Đối tượng nghiên cứu Triết học Mác - Lênin là gì?", "Nghiên cứu quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy trên lập trường duy vật biện chứng"],
+      ["CH1", "Câu 80. Trong xã hội có giai cấp, tính giai cấp của triết học được biểu hiện như thế nào?", "Các học thuyết triết học ít nhiều phản ánh lập trường, lợi ích của những giai cấp nhất định"],
+      ["CH1", "Câu 81. Việc C. Mác và Ph. Ăngghen vận dụng quan điểm duy vật biện chứng vào đời sống xã hội có ý nghĩa gì?", "Làm cho chủ nghĩa duy vật trở nên triệt để, bao quát cả tự nhiên và xã hội"],
+      ["CH1", "Câu 82. Đặc điểm kinh tế - xã hội nào là một trong những điều kiện dẫn đến sự ra đời của triết học Mác vào những năm 40 của thế kỷ XIX?", "Phương thức sản xuất tư bản chủ nghĩa đã được củng cố và phát triển mạnh mẽ"],
+      ["CH1", "Câu 83. Nhận định nào sau đây phản ánh đúng tính chất khoa học và phát triển của chủ nghĩa Mác - Lênin?", "Không ngừng bổ sung, phát triển trên cơ sở tổng kết thực tiễn và thành tựu khoa học mới"],
+      ["CH1", "Câu 84. Nhân tố chính trị - xã hội quan trọng cho sự ra đời Triết học Mác là gì?", "Giai cấp vô sản xuất hiện và tham gia đấu tranh với tư cách lực lượng chính trị độc lập"],
+      ["CH1", "Câu 85. Cơ sở chủ yếu nhất cho sự ra đời triết học Mác là gì?", "Thực tiễn cách mạng của giai cấp vô sản"],
+      ["CH1", "Câu 86. Nhân tố chủ quan có ý nghĩa quyết định đối với sự ra đời của triết học Mác là gì?", "Phẩm chất, năng lực tư duy khoa học và hoạt động thực tiễn của C. Mác và Ph. Ăngghen"],
+      ["CH1", "Câu 87. Vai trò của triết học Mác - Lênin trong đời sống xã hội hiện nay là gì?", "Là cơ sở thế giới quan, phương pháp luận khoa học định hướng nhận thức và thực tiễn"],
+      ["CH1", "Câu 88. Vai trò Triết học Mác - Lênin trong điều kiện cuộc cách mạng khoa học và công nghệ phát triển mạnh mẽ là gì?", "Là thế giới quan, phương pháp luận khoa học, cách mạng để phân tích xu hướng vận động, phát triển mạnh mẽ của xã hội hiện đại"],
+      ["CH1", "Câu 89. Vai trò triết học Mác - Lênin trong sự nghiệp đổi mới ở Việt Nam là gì?", "Là thế giới quan, phương pháp luận để đổi mới tư duy lý luận"],
+      ["CH1", "Câu 90. Một người cho rằng một lực lượng tinh thần siêu nhiên tồn tại độc lập với con người và sáng tạo ra thế giới vật chất. Quan niệm đó thuộc lập trường nào?", "Chủ nghĩa duy tâm khách quan"],
+      ["CH1", "Câu 91. Trong truyện “Thầy bói xem voi”, mỗi người chỉ dựa vào một bộ phận để kết luận về toàn bộ con voi. Cách nhận thức đó mắc hạn chế nào?", "Phiến diện, lấy bộ phận thay cho toàn thể"],
+      ["CH1", "Câu 92. Một người khẳng định vẻ đẹp của sự vật hoàn toàn do cảm giác cá nhân tạo ra và không có bất cứ cơ sở khách quan nào. Quan niệm này nghiêng về lập trường nào?", "Chủ nghĩa duy tâm chủ quan"],
+      ["CH1", "Câu 93. Câu tục ngữ: “Có thực mới vực được đạo”, “Có bột mới gột nên hồ” thuộc trường phái triết học nào?", "Chủ nghĩa duy vật"],
+      ["CH1", "Câu 94. Một người cho rằng người nghèo và con cháu họ vĩnh viễn không thể thay đổi hoàn cảnh, dù điều kiện kinh tế và giáo dục đã thay đổi. Cách nhìn đó biểu hiện hạn chế nào?", "Quan điểm siêu hình"],
+      ["CH1", "Câu 95. Một gia đình từng khó khăn nhưng đã cải thiện đời sống nhờ học tập, lao động và điều kiện kinh tế mới. Nhận xét nào phù hợp với cách nhìn biện chứng?", "Hoàn cảnh có thể biến đổi khi các điều kiện và hoạt động thực tiễn thay đổi"],
+      ["CH1", "Câu 96. Tiền đề lý luận trực tiếp cho sự ra đời của Triết học Mác - Lênin là gì?", "Triết học cổ điển Đức"],
+      ["CH1", "Câu 97. Những truyền thuyết: Lạc Long Quân - Âu Cơ; Thánh Gióng phản ánh hình thức thế giới quan nào?", "Thế giới quan huyền thoại"],
+      ["CH1", "Câu 98. Mặt thứ hai vấn đề cơ bản của triết học là gì?", "Con người có khả năng nhận thức được thế giới hay không?"],
+      ["CH1", "Câu 99. Ba phát minh lớn của khoa học tự nhiên thế kỷ XIX (thuyết tế bào, học thuyết tiến hóa, định luật bảo toàn và chuyển hóa năng lượng) đã góp phần trực tiếp vào việc hình thành?", "Chủ nghĩa duy vật biện chứng"],
+      ["CH1", "Câu 100. Tiền đề kinh tế - xã hội dẫn đến sự ra đời của Triết học Mác - Lênin là gì?", "Sự phát triển của phương thức sản xuất tư bản chủ nghĩa trong điều kiện cách mạng công nghiệp và sự xuất hiện giai cấp vô sản với thực tiễn phong trào cách mạng"],
+
+      ["CH2", "Câu 1. Khẳng định nào thể hiện lập trường duy vật biện chứng về sự tồn tại của thế giới vật chất?", "Thế giới vật chất tồn tại khách quan, độc lập với ý thức"],
+      ["CH2", "Câu 2. Những khái niệm rộng nhất phản ánh những mặt, những thuộc tính, những mối liên hệ chung, cơ bản nhất của các sự vật, hiện tượng thuộc một lĩnh vực nhất định được gọi là gì?", "Phạm trù"],
+      ["CH2", "Câu 3. Chọn nội dung sai: Chủ nghĩa duy vật biện chứng khẳng định bản chất của thế giới là vật chất, thế giới thống nhất ở tính vật chất. Điều đó được thể hiện ở những điểm cơ bản nào?", "Thế giới vật chất do Chúa sinh ra và đến thời gian nào đó sẽ mất đi, nó không tồn tại vĩnh viễn"],
+      ["CH2", "Câu 4. Dựa trên các thành tựu khoa học đương thời, Ph. Ăngghen phân chia các hình thức vận động cơ bản gắn với tiêu chí nào?", "Trình độ kết cấu của vật chất tương ứng với hình thức vận động"],
+      ["CH2", "Câu 5. Một sinh viên cho rằng chỉ cần mong muốn đạt điểm cao là sẽ có kiến thức, không cần học. Biện pháp nào khắc phục cách nghĩ đó?", "Xây dựng kế hoạch học và thực hiện bằng những điều kiện, hành động cụ thể"],
+      ["CH2", "Câu 6. Xác định mệnh đề đúng trong các mệnh đề sau?", "Vận động là phương thức tồn tại của vật chất"],
+      ["CH2", "Câu 7. Trong định nghĩa vật chất của V.I. Lênin thuộc tính cơ bản nhất của vật chất phân biệt với ý thức là gì?", "Tồn tại khách quan"],
+      ["CH2", "Câu 8. Theo quan điểm của chủ nghĩa duy vật biện chứng, thuộc tính phản ánh tồn tại ở đâu?", "Ở mọi tổ chức vật chất"],
+      ["CH2", "Câu 9. Một nhóm đánh giá điều kiện tự nhiên, nguồn lực và dữ liệu trước khi lập kế hoạch. Nhóm đang thực hiện yêu cầu phương pháp luận nào?", "Xuất phát từ thực tế khách quan"],
+      ["CH2", "Câu 10. Đứng im theo quan điểm duy vật biện chứng có tính chất nào?", "Tương đối và tạm thời"],
+      ["CH2", "Câu 11. Theo Ph. Ăngghen, tính thống nhất thực sự của thế giới là gì?", "Tính vật chất"],
+      ["CH2", "Câu 12. Theo quan điểm triết học Mác - Lênin, ý thức là gì?", "Hình ảnh chủ quan của thế giới khách quan, là sự phản ánh năng động, sáng tạo hiện thực khách quan vào bộ óc con người"],
+      ["CH2", "Câu 13. Theo quan điểm của chủ nghĩa duy vật biện chứng, hình thức phản ánh đặc trưng cho động vật có hệ thần kinh trung ương là gì?", "Phản ánh tâm lý"],
+      ["CH2", "Câu 14. Theo quan điểm của chủ nghĩa duy vật biện chứng, hình thức phản ánh cao nhất chỉ được thực hiện ở bộ óc người là gì?", "Phản ánh năng động, sáng tạo"],
+      ["CH2", "Câu 15. Theo cách phân loại của Ph. Ăngghen, có mấy hình thức vận động cơ bản của vật chất?", "5"],
+      ["CH2", "Câu 16. Theo quan điểm của chủ nghĩa duy vật biện chứng, vận động nào thể hiện sự di chuyển vị trí của các vật thể?", "Vận động cơ giới"],
+      ["CH2", "Câu 17. “Trong thế giới, không có gì ngoài vật chất đang vận động và vật chất đang vận động không thể vận động ở đâu ngoài không gian và thời gian” là nhận xét của ai?", "V.I. Lênin"],
+      ["CH2", "Câu 18. Quan điểm của Chủ nghĩa duy vật biện chứng về vận động và đứng im như thế nào?", "Vận động là vĩnh viễn, đứng im là tạm thời"],
+      ["CH2", "Câu 19. Theo quan niệm của chủ nghĩa duy vật biện chứng, đứng im mang tính chất gì?", "Tương đối"],
+      ["CH2", "Câu 20. Trong các mệnh đề sau, mệnh đề nào đúng khi nói về ý thức?", "Ý thức là sự phản ánh năng động, sáng tạo hiện thực khách quan"],
+      ["CH2", "Câu 21. Theo quan điểm của chủ nghĩa duy vật biện chứng về ý thức, nhận định nào đúng?", "Ý thức chỉ có ở con người"],
+      ["CH2", "Câu 22. Trường phái triết học nào coi ý thức là hình ảnh chủ quan của thế giới khách quan?", "Chủ nghĩa duy vật biện chứng"],
+      ["CH2", "Câu 23. Xét các yếu tố hợp thành, kết cấu của ý thức được trình bày qua những yếu tố cơ bản nào?", "Tri thức, tình cảm và ý chí"],
+      ["CH2", "Câu 24. Tìm từ thích hợp để điền vào chỗ trống? Theo C. Mác, ý thức “chẳng qua chỉ là…được đem chuyển vào trong đầu óc con người và được cải biến đi trong đó”.", "Cái vật chất"],
+      ["CH2", "Câu 25. Tác phẩm nào của V.I. Lênin đánh dấu sự ra đời của định nghĩa về vật chất?", "Chủ nghĩa duy vật và chủ nghĩa kinh nghiệm phê phán"],
+      ["CH2", "Câu 26. Theo quan điểm của chủ nghĩa duy vật biện chứng, ý thức có thể tác động trở lại vật chất nhưng phải thông qua điều gì?", "Hoạt động thực tiễn của con người"],
+      ["CH2", "Câu 27. Theo quan điểm của chủ nghĩa duy vật biện chứng thì mối quan hệ giữa vật chất và ý thức được thể hiện như thế nào?", "Vật chất quyết định ý thức; ý thức có tính độc lập tương đối và tác động trở lại vật chất thông qua thực tiễn"],
+      ["CH2", "Câu 28. Chủ nghĩa duy tâm nào thừa nhận tính thứ nhất của ý thức nhưng coi đó là tinh thần khách quan có trước và tồn tại độc lập với con người?", "Duy tâm khách quan"],
+      ["CH2", "Câu 29. Theo quan điểm của chủ nghĩa duy vật biện chứng, nguồn gốc xã hội dẫn đến sự ra đời ý thức là gì?", "Lao động và ngôn ngữ"],
+      ["CH2", "Câu 30. Theo quan điểm của chủ nghĩa duy vật biện chứng, hình thức tồn tại của vật chất vận động xét về mặt độ dài diễn biến, sự kế tiếp của các quá trình được gọi là gì?", "Thời gian"],
+      ["CH2", "Câu 31. Nội dung nào không phù hợp với quan điểm duy vật biện chứng về vai trò quyết định của vật chất đối với ý thức?", "Vật chất quyết định ý thức theo cách loại bỏ hoàn toàn tính năng động, sáng tạo của ý thức"],
+      ["CH2", "Câu 32. Tính độc lập tương đối của ý thức thể hiện như thế nào trong nhịp độ biến đổi so với hiện thực vật chất?", "Ý thức có thể thay đổi nhanh hơn, chậm hơn hoặc song hành với hiện thực, song thường thay đổi chậm hơn"],
+      ["CH2", "Câu 33. Chọn cụm từ đúng điền vào chỗ trống: Ăngghen viết: “Vận động, hiểu theo nghĩa chung nhất, - tức được hiểu là một ............ tồn tại của vật chất, là một .............của vật chất, - thì bao gồm tất cả mọi sự thay đổi và mọi quá trình diễn ra trong vũ trụ, kể từ sự thay đổi vị trí đơn giản cho đến tư duy”.", "Phương thức / thuộc tính cố hữu"],
+      ["CH2", "Câu 34. Thuộc tính cơ bản nhất để phân biệt vật chất với ý thức theo định nghĩa vật chất của V.I. Lênin là gì?", "Tồn tại khách quan, độc lập với ý thức"],
+      ["CH2", "Câu 35. Chọn cụm từ đúng điền vào chỗ trống: Ăngghen viết: \"Đem so sánh con người với các loài vật, người ta sẽ thấy rõ rằng .......... bắt nguồn từ lao động và cùng phát triển với ..........., đó là cách giải thích đúng về nguồn gốc của ngôn ngữ\".", "Ngôn ngữ / lao động"],
+      ["CH2", "Câu 36. Phương thức tồn tại của vật chất là gì?", "Vận động"],
+      ["CH2", "Câu 37. Chọn cụm từ đúng điền vào chỗ trống: Lênin đã đưa ra định nghĩa về vật chất: “Vật chất là một phạm trù triết học dùng để chỉ ......... được đem lại cho con người trong cảm giác, được cảm giác của chúng ta chép lại, chụp lại, phản ánh, và tồn tại không lệ thuộc vào .......”.", "Thực tại khách quan / cảm giác"],
+      ["CH2", "Câu 38. Những yếu tố xã hội nào chủ yếu thúc đẩy sự chuyển biến từ bộ óc vượn người thành bộ óc người và từ tâm lý động vật thành ý thức?", "Lao động và ngôn ngữ"],
+      ["CH2", "Câu 39. Triết học của quốc gia nào cho rằng: Vật chất được quy về 5 yếu tố kim, mộc, thủy, hỏa, thổ?", "Trung Quốc"],
+      ["CH2", "Câu 40. Quan điểm: \"Bản chất của thế giới là ý thức\" là quan điểm của trường phái triết học nào?", "Duy tâm"],
+      ["CH2", "Câu 41. Sai lầm của các quan niệm duy vật trước C. Mác về vật chất là gì?", "Quy vật chất về một dạng vật thể"],
+      ["CH2", "Câu 42. Người học dùng sơ đồ và ví dụ mới để diễn đạt lại nội dung đã học đúng bản chất. Hoạt động này cho thấy đặc điểm nào của ý thức?", "Phản ánh năng động, sáng tạo"],
+      ["CH2", "Câu 43. Nhà triết học nào thời cổ đại cho rằng nguyên tử là cơ sở sản sinh ra toàn bộ thế giới?", "Đêmôcrít"],
+      ["CH2", "Câu 44. Nhà triết học nào thời cổ đại cho rằng không khí là cơ sở sản sinh ra toàn bộ thế giới?", "Anaximen"],
+      ["CH2", "Câu 45. Một người dựa vào kết quả nghiên cứu để khẳng định hiện tượng chưa biết hôm nay có thể được hiểu rõ hơn trong tương lai. Quan điểm đó phù hợp với lập trường nào?", "Khả tri luận"],
+      ["CH2", "Câu 46. Hai nhóm quan sát cùng một sự kiện nhưng mô tả khác nhau do kiến thức và kinh nghiệm khác nhau. Kết luận nào phù hợp?", "Ý thức là hình ảnh chủ quan của thế giới khách quan"],
+      ["CH2", "Câu 47. Một bàn học được xem là đứng yên so với lớp học nhưng vẫn cùng Trái Đất chuyển động. Ví dụ cho thấy điều gì?", "Đứng im có tính tương đối trong quan hệ xác định"],
+      ["CH2", "Câu 48. Nhiệt làm thanh kim loại giãn nở mà chưa làm biến đổi thành phần hóa học của nó. Đây chủ yếu là hình thức vận động nào theo phân loại cơ bản?", "Vận động vật lý"],
+      ["CH2", "Câu 49. Cây xanh chuyển hóa chất trong quá trình quang hợp và sinh trưởng. Xét hoạt động sống của cây như một chỉnh thể, đây là hình thức vận động nào?", "Sinh học"],
+      ["CH2", "Câu 50. Một người cho rằng tâm trạng có thể ảnh hưởng sức khỏe nên ý thức không cần cơ sở vật chất. Nhận xét nào đúng?", "Kết luận sai vì tác động trở lại không phủ nhận sự phụ thuộc của ý thức vào cơ sở vật chất"],
+      ["CH2", "Câu 51. Quan điểm nào về nguồn gốc vận động của vật chất thể hiện lập trường duy tâm?", "Vận động của vật chất do một lực lượng tinh thần siêu nhiên tạo ra"],
+      ["CH2", "Câu 52. Ý thức có vai trò như thế nào theo quan điểm của chủ nghĩa duy vật biện chứng?", "Ý thức phản ánh sáng tạo hiện thực và tác động trở lại hiện thực thông qua hoạt động thực tiễn"],
+      ["CH2", "Câu 53. Theo quan điểm duy vật biện chứng, xét về bản chất, ý thức là hiện tượng như thế nào?", "Mang bản chất xã hội"],
+      ["CH2", "Câu 54. Chọn nội dung sai, theo quan điểm của chủ nghĩa duy vật biện chứng: Phải phát huy tính năng động sáng tạo của ý thức, phát huy vai trò nhân tố con người cần phải làm gì?", "Phải phát huy chủ nghĩa cá nhân, phát huy lợi ích cá nhân, coi trọng giáo dục khoa học tự nhiên"],
+      ["CH2", "Câu 55. Theo quan điểm của chủ nghĩa duy vật biện chứng, hình thức tồn tại của vật chất xét về mặt quảng tính, sự cùng tồn tại, trật tự, kết cấu và sự tác động lẫn nhau được gọi là gì?", "Không gian"],
+      ["CH2", "Câu 56. Khi mệt mỏi, một sinh viên nghỉ ngơi hợp lý rồi học tiếp thay vì chỉ cố gắng bằng ý chí. Cách làm phù hợp với yêu cầu nào?", "Tôn trọng điều kiện vật chất đồng thời chủ động tổ chức hoạt động"],
+      ["CH2", "Câu 57. Một nhóm thay đổi biện pháp học sau khi kết quả thử nghiệm cho thấy cách cũ kém hiệu quả. Nhận xét nào phù hợp?", "Nhóm tôn trọng thông tin khách quan và phát huy tính chủ động"],
+      ["CH2", "Câu 58. Định nghĩa vật chất của V.I. Lênin đã giải quyết vấn đề cơ bản của triết học trên lập trường nào?", "Chủ nghĩa duy vật biện chứng"],
+      ["CH2", "Câu 59. Chủ nghĩa duy vật nào không chỉ phản ánh hiện thực đúng như chính bản thân nó tồn tại mà còn là một công cụ hữu hiệu giúp những lực lượng tiến bộ trong xã hội cải tạo hiện thực ấy?", "Chủ nghĩa duy vật biện chứng"],
+      ["CH2", "Câu 60. Theo chủ nghĩa duy vật biện chứng, nhân tố trực tiếp và quan trọng nhất cho sự ra đời và phát triển của ý thức là gì?", "Lao động"],
+      ["CH2", "Câu 61. Theo quan điểm của chủ nghĩa duy vật biện chứng, ý thức ra đời có mấy nguồn gốc?", "2"],
+      ["CH2", "Câu 62. Một học sinh mất khả năng thực hiện một số thao tác nhận thức sau tổn thương não. Trường hợp này minh họa trực tiếp điều gì?", "Bộ óc người là cơ quan vật chất của ý thức"],
+      ["CH2", "Câu 63. Theo quan điểm của triết học Mác - Lênin, xét theo chiều sâu của đời sống tinh thần, ý thức gồm những cấp độ nào?", "Tự ý thức, tiềm thức và vô thức"],
+      ["CH2", "Câu 64. Một nhóm có bản thiết kế nhưng chưa xây dựng công trình. Muốn bản thiết kế làm biến đổi hiện thực vật chất, điều kiện nào là thiết yếu?", "Phải được hiện thực hóa bằng hoạt động thực tiễn và điều kiện vật chất phù hợp"],
+      ["CH2", "Câu 65. Một sinh viên tin rằng kế hoạch luôn đúng dù mọi điều kiện thực tế đã thay đổi. Cần điều chỉnh theo hướng nào?", "Đánh giá lại điều kiện khách quan để điều chỉnh mục tiêu, biện pháp"],
+      ["CH2", "Câu 66. Nhóm nghiên cứu dùng mô hình để dự kiến sản phẩm rồi chế tạo, thử nghiệm và điều chỉnh. Trường hợp này thể hiện điều gì?", "Ý thức có thể định hướng thực tiễn và cần được kiểm nghiệm bằng thực tiễn"],
+      ["CH2", "Câu 67. Quan điểm nào sau đây là đúng của Triết học Mác - Lênin về bản chất của ý thức?", "Ý thức mang bản chất xã hội"],
+      ["CH2", "Câu 68. “Vận động hiểu theo nghĩa chung nhất bao gồm tất cả mọi sự thay đổi và mọi quá trình diễn ra trong vũ trụ, kể từ thay đổi vị trí đơn giản cho đến tư duy”. Đây là quan điểm về sự vận động của ai?", "Ph. Ăngghen"],
+      ["CH2", "Câu 69. Trong kết cấu ý thức, yếu tố nào giữ vai trò cơ bản, định hướng sự phát triển và biểu hiện của các yếu tố khác?", "Tri thức"],
+      ["CH2", "Câu 70. Theo quan điểm của chủ nghĩa duy vật biện chứng, phương thức tồn tại của vật chất là gì?", "Vận động"],
+      ["CH2", "Câu 71. Việc vật chất tồn tại ngoài ý thức, độc lập đối với ý thức, không phụ thuộc vào ý thức của con người thể hiện thuộc tính gì của vật chất?", "Thuộc tính khách quan"],
+      ["CH2", "Câu 72. Phương pháp tư duy nào chi phối những hiểu biết triết học duy vật về vật chất ở thế kỷ XVII - XVIII?", "Phương pháp siêu hình máy móc"],
+      ["CH2", "Câu 73. Sự tổng hợp tất cả những mặt, những mối liên hệ tất nhiên, tương đối ổn định ở bên trong, quy định sự vận động và phát triển của sự vật là phạm trù nào sau đây?", "Bản chất"],
+      ["CH2", "Câu 74. Ai đã sáng lập phép biện chứng duy vật?", "C. Mác và Ph. Ăngghen"],
+      ["CH2", "Câu 75. Khi tôn trọng quan điểm toàn diện, cần phải chống lại biểu hiện nào sau đây?", "Cách nhìn nhận phiến diện, một chiều"],
+      ["CH2", "Câu 76. Học thuyết triết học nào thừa nhận ý thức là nguồn gốc của thế giới, quyết định sự vận động của thế giới?", "Nhất nguyên luận duy tâm"],
+      ["CH2", "Câu 77. Phép biện chứng duy vật nghiên cứu loại quy luật nào?", "Quy luật phổ biến"],
+      ["CH2", "Câu 78. Trong các quy luật cơ bản của phép biện chứng duy vật, quy luật nào đề cập tới vấn đề cơ bản và quan trọng nhất của phép biện chứng duy vật - vấn đề nguyên nhân, động lực của sự vận động, phát triển?", "Quy luật mâu thuẫn"],
+      ["CH2", "Câu 79. Phép biện chứng duy vật có mấy cặp phạm trù cơ bản?", "6"],
+      ["CH2", "Câu 80. Chọn nội dung sai về mối quan hệ biện chứng giữa chất và lượng theo quan điểm của phép biện chứng duy vật?", "Chất và lượng tồn tại tách rời, biệt lập nhau"],
+      ["CH2", "Câu 81. Theo mô hình phủ định của phủ định, một chu kỳ phát triển cần trải qua ít nhất mấy lần phủ định biện chứng?", "2"],
+      ["CH2", "Câu 82. Theo phép biện chứng duy vật, phương thức chung để giải quyết mâu thuẫn là gì?", "Đấu tranh giữa các mặt đối lập"],
+      ["CH2", "Câu 83. Phương pháp triết học nào nhận thức đối tượng ở trạng thái cô lập, tách rời đối tượng ra khỏi các quan hệ được xem xét và coi các mặt đối lập với nhau có một ranh giới tuyệt đối?", "Phương pháp siêu hình"],
+      ["CH2", "Câu 84. Quán triệt ý nghĩa phương pháp luận của quy luật lượng - chất đòi hỏi đồng thời khắc phục hai khuynh hướng nào?", "Nôn nóng và bảo thủ"],
+      ["CH2", "Câu 85. Chọn nội dung sai về ý nghĩa của quy luật phủ định của phủ định?", "Quy luật này giúp nhận thức đúng về xu hướng của sự phát triển, đó là quá trình diễn ra theo đường thẳng, không quanh co, phức tạp"],
+      ["CH2", "Câu 86. Nhận định mọi lĩnh vực tự nhiên, xã hội và tư duy đều có các mối liên hệ biểu hiện trực tiếp tính chất nào của mối liên hệ?", "Tính phổ biến"],
+      ["CH2", "Câu 87. Căn cứ vào tác động đối với toàn bộ quá trình tồn tại và phát triển của sự vật, mâu thuẫn được phân thành những loại nào?", "Có mâu thuẫn cơ bản và mâu thuẫn không cơ bản"],
+      ["CH2", "Câu 88. Theo quan hệ giữa bản chất và hiện tượng, bản chất của sự vật bộc lộ thông qua phạm trù nào?", "Hiện tượng"],
+      ["CH2", "Câu 89. Chọn cụm từ đúng điền vào chỗ trống: Mác và Ăngghen, đã khắc phục tính chất trực quan, siêu hình của ...........cũ và khắc phục tính chất duy tâm, thần bí của phép biện chứng duy tâm, sáng tạo ra một ...........hoàn bị, đó là chủ nghĩa duy vật biện chứng.", "Chủ nghĩa duy vật / chủ nghĩa duy vật triết học"],
+      ["CH2", "Câu 90. Chọn nội dung sai về nguyên tắc phát triển của nguyên lý về sự phát triển?", "Thay thế cái cũ mà không cần kế thừa các yếu tố tích cực"],
+      ["CH2", "Câu 91. Theo quan điểm của phép biện chứng duy vật: phạm trù chỉ sự tác động lẫn nhau giữa các mặt trong một sự vật hoặc giữa các sự vật với nhau, gây ra một biến đổi nhất định nào đó được gọi là gì?", "Nguyên nhân"],
+      ["CH2", "Câu 92. Theo quy luật phủ định của phủ định, khi hoàn thành một chu kỳ phát triển, sự vật có đặc điểm nào?", "Dường như lặp lại một số đặc điểm ban đầu nhưng trên cơ sở cao hơn"],
+      ["CH2", "Câu 93. Một hiện tượng có vẻ giống nhau ở hai cơ sở nhưng xuất phát từ những quan hệ bên trong khác nhau. Người nghiên cứu nên làm gì?", "Phân tích hệ thống hiện tượng và quan hệ bên trong để xác định bản chất"],
+      ["CH2", "Câu 94. Phạm trù dùng để chỉ tính quy định khách quan vốn có của sự vật, hiện tượng; là sự thống nhất hữu cơ của các thuộc tính, yếu tố tạo nên sự vật, hiện tượng làm cho sự vật, hiện tượng là nó mà không phải là sự vật, hiện tượng khác là phạm trù nào?", "Chất"],
+      ["CH2", "Câu 95. Phương pháp triết học nào nhận thức đối tượng trong các mối liên hệ phổ biến vốn có của nó. Đối tượng và các thành phần của đối tượng luôn trong sự lệ thuộc, ảnh hưởng nhau, ràng buộc, quy định lẫn nhau?", "Phương pháp biện chứng"],
+      ["CH2", "Câu 96. Theo phép biện chứng duy vật, quy luật mâu thuẫn có vai trò, vị trí như thế nào?", "Nguyên nhân, động lực của sự vận động, phát triển"],
+      ["CH2", "Câu 97. Theo phép biện chứng duy vật, mâu thuẫn biện chứng mang những tính chất nào?", "Tính khách quan - tính phổ biến - tính đa dạng, phong phú"],
+      ["CH2", "Câu 98. Chọn nội dung sai: Theo phép biện chứng duy vật về mối quan hệ giữa nguyên nhân và kết quả là gì?", "Một nguyên nhân chỉ đưa đến một kết quả duy nhất"],
+      ["CH2", "Câu 99. Theo phép biện chứng duy vật: phạm trù chỉ những biến đổi xuất hiện do tác động lẫn nhau giữa các mặt trong một sự vật hoặc giữa các sự vật với nhau gây ra được gọi là gì?", "Kết quả"],
+      ["CH2", "Câu 100. Theo phép biện chứng duy vật, việc kế thừa những gì tích cực của sự vật ở giai đoạn phát triển trước, loại bỏ những yếu tố đã lạc hậu hết thời, không còn phù hợp thuộc loại kế thừa nào?", "Kế thừa biện chứng"],
+      ["CH2", "Câu 101. Căn cứ vào tính chất đối lập về lợi ích cơ bản giữa các giai cấp trong một giai đoạn lịch sử, mâu thuẫn xã hội được phân thành những loại nào?", "Có mâu thuẫn đối kháng và mâu thuẫn không đối kháng"],
+      ["CH2", "Câu 102. Theo phép biện chứng duy vật, quan điểm phát triển đối lập với tư tưởng nào sau đây?", "Bảo thủ, trì trệ, định kiến"],
+      ["CH2", "Câu 103. Mối quan hệ giữa chất và lượng theo quan điểm của phép biện chứng duy vật là gì?", "Chất là cái tương đối ổn định, lượng là cái thường xuyên biến đổi"],
+      ["CH2", "Câu 104. Một cửa hàng giảm doanh thu nhưng người quản lý chỉ đổ lỗi cho nhân viên, không xem giá bán, chất lượng và thị trường. Hạn chế chủ yếu là gì?", "Xem xét phiến diện, tách rời các mối liên hệ"],
+      ["CH2", "Câu 105. Chọn nội dung sai, theo phép biện chứng duy vật: Mâu thuẫn tồn tại khách quan trong mọi lĩnh vực của thế giới và vô cùng đa dạng, sự đa dạng đó phụ thuộc vào những yếu tố nào?", "Vào ý chí chủ quan của con người"],
+      ["CH2", "Câu 106. Phép biện chứng với tính cách là học thuyết về mối liên hệ phổ biến và về sự phát triển dưới hình thức hoàn bị nhất thuộc phép biện chứng nào?", "Phép biện chứng duy vật"],
+      ["CH2", "Câu 107. Căn cứ vào vai trò của mâu thuẫn đối với sự tồn tại và phát triển của sự vật, hiện tượng trong mỗi giai đoạn nhất định, có những mâu thuẫn nào?", "Mâu thuẫn chủ yếu và mâu thuẫn thứ yếu"],
+      ["CH2", "Câu 108. Hình thức phủ định nào có hai đặc trưng cơ bản là tính khách quan và tính kế thừa?", "Phủ định biện chứng"],
+      ["CH2", "Câu 109. Chọn nội dung sai về mối quan hệ giữa nội dung và hình thức theo phép biện chứng duy vật?", "Nội dung và hình thức tồn tại biệt lập với nhau"],
+      ["CH2", "Câu 110. Chọn nội dung đúng về mối quan hệ giữa tất nhiên và ngẫu nhiên?", "Cái tất nhiên bao giờ cũng vạch đường đi cho mình thông qua vô số cái ngẫu nhiên"],
+      ["CH2", "Câu 111. Hình thức phép biện chứng nào nhận thấy thế giới vận động, sinh thành và biến hóa, nhưng chủ yếu dựa trên trực quan, chưa có kết quả thực nghiệm khoa học đầy đủ?", "Phép biện chứng tự phát thời Cổ đại"],
+      ["CH2", "Câu 112. Phạm trù dùng để chỉ tính quy định vốn có của sự vật, hiện tượng về mặt quy mô, trình độ phát triển, các yếu tố biểu hiện ở số lượng các thuộc tính, ở tổng số các bộ phận, ở đại lượng, ở tốc độ và nhịp điệu vận động và phát triển của sự vật, hiện tượng là phạm trù nào?", "Lượng"],
+      ["CH2", "Câu 113. Tính chất của nguyên lý về mối liên hệ phổ biến, theo phép biện chứng duy vật là gì?", "Tính khách quan - tính phổ biến - tính đa dạng, phong phú"],
+      ["CH2", "Câu 114. Chọn nội dung sai khi nghiên cứu ý nghĩa phương pháp luận của quy luật lượng – chất?", "Khi lượng đã đạt đến điểm nút thì không cần thực hiện bước nhảy, mà sự vật tự nó sẽ chuyển thành sự vật mới"],
+      ["CH2", "Câu 115. Khái niệm dùng để chỉ sự liên hệ, tác động theo cách vừa thống nhất, vừa đấu tranh; vừa đòi hỏi, vừa loại trừ, vừa chuyển hóa lẫn nhau giữa các mặt đối lập là gì?", "Mâu thuẫn biện chứng"],
+      ["CH2", "Câu 116. Chọn nội dung đúng về mối quan hệ biện chứng giữa bản chất và hiện tượng theo phép biện chứng duy vật?", "Bản chất là cái chung, cái tất yếu; còn hiện tượng là cái riêng biệt, phong phú và đa dạng"],
+      ["CH2", "Câu 117. Căn cứ vào quy mô tác động, bước nhảy được phân thành những loại nào?", "Bước nhảy toàn bộ và bước nhảy cục bộ"],
+      ["CH2", "Câu 118. Trong một nhóm, yêu cầu tiến độ và yêu cầu chất lượng vừa cần nhau vừa có thể xung đột. Muốn xử lý cần làm gì?", "Phân tích các mặt đối lập và điều kiện cụ thể để tìm phương thức giải quyết phù hợp"],
+      ["CH2", "Câu 119. Một dự án có nhiều vướng mắc nhưng thiếu vốn là khâu chi phối các khó khăn còn lại trong giai đoạn khởi động. Cần ưu tiên nhận diện loại mâu thuẫn nào?", "Mâu thuẫn chủ yếu trong giai đoạn đó"],
+      ["CH2", "Câu 120. Một sinh viên cho rằng cái chung tồn tại thành một vật riêng biệt ở bên ngoài tất cả các sự vật cụ thể. Cách hiểu nào đúng?", "Cái chung chỉ tồn tại trong cái riêng và thông qua cái riêng"],
+      ["CH2", "Câu 121. Căn cứ vào quan hệ giữa các mặt đối lập với một sự vật, hiện tượng, có những mâu thuẫn nào?", "Mâu thuẫn bên trong và mâu thuẫn bên ngoài"],
+      ["CH2", "Câu 122. Khi cải tiến một quy trình, nhóm giữ các khâu còn hiệu quả, bỏ khâu lạc hậu và bổ sung khâu mới. Cách làm biểu hiện điều gì?", "Kế thừa biện chứng"],
+      ["CH2", "Câu 123. Theo phép biện chứng duy vật, quy luật nào chỉ ra khuynh hướng của sự vận động, phát triển?", "Quy luật phủ định của phủ định"],
+      ["CH2", "Câu 124. Chọn cụm từ đúng điền vào chỗ trống: Lênin đưa ra định nghĩa về phép biện chứng: “Có thể định nghĩa vắn tắt phép biện chứng là học thuyết về sự thống nhất của các ............. như thế là nắm được ............ của phép biện chứng, nhưng điều đó đòi hỏi phải có những sự giải thích và một sự phát triển thêm”.", "Mặt đối lập / hạt nhân"],
+      ["CH2", "Câu 125. Những nhà triết học nào đã khẳng định: Ý thức là thuộc tính phổ biến của mọi dạng vật chất - từ giới vô sinh đến giới hữu sinh, mà cao nhất là con người?", "Rôbinê, Hếchken, Điđơrô"],
+      ["CH2", "Câu 126. Khái niệm nào dùng để chỉ sự tác động qua lại theo hướng bài trừ, phủ định lẫn nhau giữa chúng và sự tác động đó cũng không tách rời sự khác nhau, thống nhất, đồng nhất giữa chúng trong một mâu thuẫn?", "Đấu tranh giữa các mặt đối lập"],
+      ["CH2", "Câu 127. Cùng một bất đồng về phân công công việc nhưng mỗi nhóm cần giải pháp khác nhau do điều kiện và lợi ích khác nhau. Điều đó đòi hỏi yêu cầu nào?", "Phân tích cụ thể từng mâu thuẫn trong điều kiện cụ thể"],
+      ["CH2", "Câu 128. Một sinh viên tích lũy kiến thức đều đặn nhưng đòi thành thạo ngay sau buổi học đầu. Điều chỉnh nào phù hợp quy luật lượng – chất?", "Kiên trì tích lũy cần thiết, xác định điều kiện để chuyển biến về trình độ"],
+      ["CH2", "Câu 129. Xuất phát từ bản thân sự vật với các thuộc tính và mối liên hệ vốn có đòi hỏi trước hết phải chống biểu hiện nào?", "Chủ quan, duy ý chí"],
+      ["CH2", "Câu 130. Chọn nội dung sai về mối quan hệ giữa khả năng và hiện thực theo phép biện chứng duy vật?", "Khả năng và hiện thực không thể chuyển hóa lẫn nhau"],
+      ["CH2", "Câu 131. Một giải pháp thành công ở địa phương này được áp dụng nguyên vẹn ở địa phương khác dù điều kiện khác biệt. Cần bổ sung cách xem xét nào?", "Phân tích hoàn cảnh lịch sử - cụ thể của từng địa phương"],
+      ["CH2", "Câu 132. Theo phép biện chứng duy vật: Khái niệm dùng để chỉ giai đoạn chuyển hóa cơ bản về chất của sự vật, hiện tượng do những thay đổi về lượng trước đó gây ra, là bước ngoặt cơ bản trong sự biến đổi về lượng gọi là gì?", "Bước nhảy"],
+      ["CH2", "Câu 133. Theo phép biện chứng duy vật sự thống nhất của các mặt đối lập mang tính chất nào?", "Tương đối, tạm thời"],
+      ["CH2", "Câu 134. Một doanh nghiệp lập kế hoạch dựa trên xu hướng thị trường nhưng vẫn dự phòng sự cố ngẫu nhiên. Cách làm phản ánh yêu cầu nào?", "Dựa vào tính tất nhiên đồng thời tính đến tác động của ngẫu nhiên"],
+      ["CH2", "Câu 135. Khi điều kiện sản xuất thay đổi, hai mặt trong một mâu thuẫn có thể chuyển hóa địa vị cho nhau. Điều này cho thấy điều gì?", "Sự thống nhất và đấu tranh của các mặt đối lập gắn với điều kiện cụ thể"],
+      ["CH2", "Câu 136. Phép biện chứng đã phát triển qua mấy hình thức cơ bản trong lịch sử triết học?", "3"],
+      ["CH2", "Câu 137. Nhận định nào sai về sự phát triển theo phép biện chứng duy vật?", "Mọi biến đổi bất kỳ đều là phát triển đi lên"],
+      ["CH2", "Câu 138. Chọn cụm từ đúng điền vào chỗ trống: Phủ định biện chứng là tự phủ định, tự phát triển của sự vật, hiện tượng; là ...............trong “sợi dây chuyền” dẫn đến sự ra đời của ................. mới, tiến bộ hơn so với sự vật, hiện tượng cũ.", "Mắt xích / sự vật, hiện tượng"],
+      ["CH2", "Câu 139. Một nhóm đồng nhất mọi bất đồng nội bộ với mâu thuẫn đối kháng. Cách đánh giá nào phù hợp?", "Cần căn cứ tính chất lợi ích cơ bản, không quy mọi bất đồng thành đối kháng"],
+      ["CH2", "Câu 140. Nội dung đào tạo đã đổi mới nhưng cách tổ chức học vẫn cứng nhắc, gây cản trở. Điều này cho thấy điều gì?", "Hình thức có thể tác động trở lại, thúc đẩy hoặc kìm hãm nội dung"],
+      ["CH2", "Câu 141. Một nhóm muốn loại bỏ mọi mặt đối lập để sự vật không còn vận động. Cách hiểu đó sai ở đâu?", "Mâu thuẫn là nguồn gốc, động lực vận động, không phải hiện tượng có thể tùy ý xóa bỏ"],
+      ["CH2", "Câu 142. Khi điều kiện đổi mới công nghệ đã chín muồi, cơ sở vẫn trì hoãn vì chỉ muốn tăng sản lượng theo cách cũ. Biểu hiện này gần với khuynh hướng nào?", "Bảo thủ, không thực hiện bước nhảy khi đủ điều kiện"],
+      ["CH2", "Câu 143. Một người chỉ dựa vào vẻ ngoài hào nhoáng để khẳng định sản phẩm có chất lượng tốt. Cần bổ sung yêu cầu nào?", "Kiểm tra các thuộc tính và quan hệ thực chất qua nhiều biểu hiện, dữ liệu"],
+      ["CH2", "Câu 144. Hai sản phẩm có cùng công dụng cơ bản nhưng khác màu sắc và cách trình bày. Nhận định nào phù hợp về bản chất và hiện tượng?", "Bản chất có thể biểu hiện qua những hiện tượng đa dạng"],
+      ["CH2", "Câu 145. Hình ảnh đường xoáy ốc diễn đạt đặc điểm nào của quá trình phát triển biện chứng?", "Kế thừa, lặp lại một số đặc điểm ở trình độ cao hơn và tiến lên"],
+      ["CH2", "Câu 146. Một vật có nhiều thuộc tính, nhưng chỉ một số thuộc tính trong quan hệ xác định làm nó khác về chất với vật khác. Kết luận nào phù hợp?", "Chất gắn với sự thống nhất hữu cơ của những thuộc tính, yếu tố xác định"],
+      ["CH2", "Câu 147. Biểu hiện nào sau đây KHÔNG thuộc sự thống nhất của các mặt đối lập?", "Sự bài trừ phủ định nhau"],
+      ["CH2", "Câu 148. Nhận định nào SAI về tính khách quan và sự phân biệt chất với lượng?", "Sự phân biệt chất và lượng chỉ phụ thuộc vào ý chí con người"],
+      ["CH2", "Câu 149. Theo quan điểm của chủ nghĩa duy vật biện chứng, sự thống nhất giữa lượng và chất được thể hiện trong phạm trù nào?", "Độ"],
+      ["CH2", "Câu 150. Khái niệm nào chỉ điểm giới hạn tại đó sự thay đổi về lượng làm chất của sự vật bắt đầu thay đổi?", "Điểm nút"],
+      ["CH2", "Câu 151. Nhóm cái riêng – cái chung, nguyên nhân – kết quả, tất nhiên – ngẫu nhiên, nội dung – hình thức, bản chất – hiện tượng, khả năng – hiện thực thuộc nội dung nào?", "Các cặp phạm trù cơ bản của phép biện chứng duy vật"],
+      ["CH2", "Câu 152. Phạm trù triết học nào dùng để chỉ những mặt, những thuộc tính chung, không những có ở một kết cấu vật chất nhất định mà còn được lặp lại trong nhiều sự vật, hiện tượng hay quá trình riêng lẻ khác?", "Cái chung"],
+      ["CH2", "Câu 153. Ở một địa phương, nghèo đói làm hạn chế cơ hội học tập; trình độ học vấn thấp lại làm giảm cơ hội thoát nghèo. Tình huống thể hiện quan hệ nào?", "Hai hiện tượng có thể là nguyên nhân và kết quả của nhau trong những quan hệ xác định"],
+      ["CH2", "Câu 154. Chọn cặp từ phù hợp với luận điểm về quan hệ cái chung và cái riêng: Cái … chỉ tồn tại trong cái …, thông qua cái riêng mà biểu hiện sự tồn tại của mình?", "Chung, riêng"],
+      ["CH2", "Câu 155. Trong quan hệ giữa cái chung, cái riêng và cái đơn nhất, hai mặt nào có thể chuyển hóa lẫn nhau khi điều kiện thay đổi?", "Cái chung và cái đơn nhất"],
+      ["CH2", "Câu 156. Một học thuyết cho rằng phát triển chỉ là tăng số lượng, không có sự thay đổi về chất. Hạn chế chủ yếu của học thuyết đó là gì?", "Không nhận thức đầy đủ sự chuyển hóa giữa lượng và chất"],
+      ["CH2", "Câu 157. Xét Việt Nam là một cái riêng trong quan hệ so sánh với các quốc gia khác, thuộc tính nào mang tính đơn nhất?", "Có Hà Nội là thủ đô"],
+      ["CH2", "Câu 158. Một phương pháp học mới ban đầu chỉ được một nhóm áp dụng, sau đó phổ biến rộng rãi trong trường. Xét phạm vi so sánh giữa các nhóm, điều này minh họa điều gì?", "Cái đơn nhất có thể chuyển hóa thành cái chung khi điều kiện thay đổi"],
+      ["CH2", "Câu 159. Phạm trù nào chỉ cái chưa trở thành hiện thực nhưng có thể xuất hiện khi có các điều kiện tương ứng?", "Khả năng"],
+      ["CH2", "Câu 160. Trong lý luận về mâu thuẫn, người ta gọi hai cực bắc và cực nam của thanh nam châm là gì?", "Hai mặt đối lập"],
+      ["CH2", "Câu 161. Cái do những nguyên nhân cơ bản bên trong của kết cấu vật chất quyết định và trong những điều kiện nhất định, nó phải xảy ra như thế chứ không thể khác được, được gọi là gì?", "Tất nhiên"],
+      ["CH2", "Câu 162. Một cơ sở giảm chất lượng do nhiều khâu cùng tác động. Việc chỉ tìm một nguyên nhân duy nhất trong mọi trường hợp có hạn chế gì?", "Giản đơn hóa vì một kết quả có thể do nhiều nguyên nhân tạo nên"],
+      ["CH2", "Câu 163. Phạm trù nào chỉ những biến đổi xuất hiện do sự tác động lẫn nhau giữa các mặt trong một sự vật hoặc giữa các sự vật?", "Kết quả"],
+      ["CH2", "Câu 164. Một hiện tượng xảy ra sau hiện tượng khác. Có thể chỉ dựa vào thứ tự thời gian để kết luận quan hệ nhân quả không?", "Không, phải chứng minh sự tác động sinh ra kết quả trong điều kiện xác định"],
+      ["CH2", "Câu 165. Phủ định biện chứng là hình thức phủ định như thế nào?", "Sự tự phủ định có tính khách quan, kế thừa, tạo tiền đề cho phát triển"],
+      ["CH2", "Câu 166. Xác định quan niệm sai về phủ định biện chứng?", "Phủ định là chấm dứt sự phát triển"],
+      ["CH2", "Câu 167. Việc con người chủ động tạo điều kiện, thực nghiệm và quan sát kết quả giúp nhận thức quan hệ nhân quả theo cách nào?", "Kiểm tra, làm rõ tác động sinh ra kết quả trong điều kiện xác định"],
+      ["CH2", "Câu 168. Quan điểm “Dứt khoát là không có và không thể có bất kỳ sự khác nhau nào về nguyên tắc giữa hiện tượng và vật tự nó. Chỉ có sự khác nhau giữa cái đã được nhận thức và cái chưa được nhận thức” là quan điểm của ai?", "V.I. Lênin"],
+      ["CH2", "Câu 169. Một người nói lời nhân nghĩa nhưng hành động lại gây hại cho người khác. Nếu xem lời nói là biểu hiện bên ngoài cần kiểm tra để nhận ra thực chất, tình huống gợi đến cặp phạm trù nào?", "Hiện tượng - Bản chất"],
+      ["CH2", "Câu 170. Nếu dùng bọt trên mặt sông và dòng nước sâu để minh họa cái biểu hiện bên ngoài và quan hệ bên trong tương đối ổn định, hai hình ảnh đó lần lượt gợi đến phạm trù nào?", "Hiện tượng, bản chất"],
+      ["CH2", "Câu 171. Nhận định nào SAI về tính quy định về lượng của sự vật?", "Lượng phụ thuộc vào ý chí của con người"],
+      ["CH2", "Câu 172. Một hạt thóc đang tồn tại, còn cây lúa chưa hình thành nhưng có thể xuất hiện khi hạt được gieo trong điều kiện thích hợp. Khả năng trong quan hệ này là gì?", "Sự hình thành cây lúa từ hạt thóc trong điều kiện thích hợp"],
+      ["CH2", "Câu 173. Nhận định nào SAI về quan hệ giữa sự vật với chất của nó?", "Sự vật và một chất riêng lẻ của nó hoàn toàn đồng nhất"],
+      ["CH2", "Câu 174. Một nhóm cho rằng có một thứ vật chất chung tồn tại tách biệt với mọi dạng vật chất cụ thể. Nhận xét nào phù hợp với duy vật biện chứng?", "Sai vì vật chất chỉ tồn tại thông qua những dạng cụ thể"],
+      ["CH2", "Câu 175. “Ý chí” là một trong những yếu tố cơ bản của những yếu tố nào dưới đây?", "Ý thức"],
+      ["CH2", "Câu 176. Quan niệm của triết học Mác - Lênin về tính kế thừa trong sự phát triển là gì?", "Là sự lưu giữ lại những đặc điểm, những thuộc tính của cái cũ còn phù hợp trong cái mới"],
+      ["CH2", "Câu 177. Hành khách ngồi yên so với xe đang chạy lại chuyển động so với mặt đường. Bài học nào đúng?", "Muốn xác định đứng im hay chuyển động phải nêu quan hệ và hệ quy chiếu cụ thể"],
+      ["CH2", "Câu 178. Cặp từ nào phù hợp với yêu cầu phương pháp luận về khả năng và hiện thực: Trong nhận thức và hành động, cần xuất phát từ … đang có, không được lấy … chưa trở thành hiện thực thay cho cơ sở thực tế?", "Hiện thực, khả năng"],
+      ["CH2", "Câu 179. Triết học Mác – Lênin khẳng định điều gì về khả năng nhận thức thế giới của con người?", "Con người có khả năng nhận thức thế giới"],
+      ["CH2", "Câu 180. Hình thức thực tiễn nào là cơ bản và quan trọng nhất?", "Hoạt động sản xuất vật chất"],
+      ["CH2", "Câu 181. Giai đoạn đầu tiên của quá trình nhận thức là giai đoạn nào?", "Nhận thức cảm tính"],
+      ["CH2", "Câu 182. Ai cho rằng nhận thức chính là quá trình tự ý thức của tinh thần thế giới?", "Hêghen"],
+      ["CH2", "Câu 183. V.I. Lênin đã khái quát con đường biện chứng của quá trình nhận thức: \"Từ trực quan sinh động đến tư duy trừu tượng, và từ tư duy trừu tượng đến thực tiễn - đó là con đường biện chứng của sự nhận thức chân lý, của sự nhận thức thực tại khách quan”. Nội dung trên được trình bày trong tác phẩm nào?", "Bút ký triết học"],
+      ["CH2", "Câu 184. Theo quan điểm của chủ nghĩa duy vật biện chứng, giai đoạn nhận thức cảm tính (Trực quan sinh động) bao gồm những nhận thức nào?", "Cảm giác, tri giác, biểu tượng"],
+      ["CH2", "Câu 185. Theo quan điểm của chủ nghĩa duy vật biện chứng, giai đoạn nhận thức lý tính (Tư duy trừu tượng) bao gồm những nhận thức nào?", "Khái niệm, phán đoán, suy luận"],
+      ["CH2", "Câu 186. Theo quan niệm của triết học Mác - Lênin, bản chất của nhận thức là gì?", "Quá trình phản ánh tích cực, tự giác, sáng tạo thế giới khách quan trên cơ sở thực tiễn"],
+      ["CH2", "Câu 187. Hình thức nào là hình thức đầu tiên của giai đoạn trực quan sinh động?", "Cảm giác"],
+      ["CH2", "Câu 188. Hình thức nào của tư duy trừu tượng là hình thức liên kết các khái niệm?", "Phán đoán"],
+      ["CH2", "Câu 189. Tiêu chuẩn của chân lý theo triết học Mác-Lênin là gì?", "Thực tiễn"],
+      ["CH2", "Câu 190. Hình thức nào của tư duy trừu tượng là hình thức liên kết các phán đoán?", "Suy lý"],
+      ["CH2", "Câu 191. Một giả thuyết được trình bày chặt chẽ nhưng liên tục không phù hợp kết quả thực nghiệm. Cần xử lý thế nào?", "Xem xét, điều chỉnh giả thuyết trên cơ sở kiểm tra thực nghiệm đáng tin cậy"],
+      ["CH2", "Câu 192. Phương án nào nêu đầy đủ vai trò của thực tiễn đối với nhận thức?", "Là cơ sở, động lực, mục đích của nhận thức và tiêu chuẩn kiểm tra chân lý"],
+      ["CH2", "Câu 193. Theo V.I. Lênin: Quan điểm về đời sống, về thực tiễn phải là quan điểm như thế nào của lý luận nhận thức?", "Quan điểm thứ nhất và cơ bản"],
+      ["CH2", "Câu 194. Nhận định nào SAI về giai đoạn nhận thức cảm tính?", "Nhận thức cảm tính phản ánh sai sự vật"],
+      ["CH2", "Câu 195. Hình thức nhận thức nào không cần có sự tác động trực tiếp của vật vào cơ quan cảm giác của con người?", "Khái niệm, suy luận"],
+      ["CH2", "Câu 196. Khẳng định nào sau đây là đúng khi nói về mối quan hệ giữa lý luận và kinh nghiệm?", "Lý luận hình thành trên cơ sở tổng kết, khái quát kinh nghiệm và có thể định hướng kinh nghiệm"],
+      ["CH2", "Câu 197. Một sinh viên học thuộc lý thuyết nhưng không vận dụng được để giải thích hiện tượng thực tế. Cần làm gì?", "Gắn học lý thuyết với quan sát, thực hành và kiểm tra kết quả"],
+      ["CH2", "Câu 198. Kết quả thử nghiệm thành công trong một điều kiện được khẳng định đúng cho mọi điều kiện. Hạn chế của kết luận này là gì?", "Đã bỏ qua phạm vi và điều kiện xác định của chân lý"],
+      ["CH2", "Câu 199. Nội dung nào thể hiện tính khách quan của mối liên hệ phổ biến?", "Các mối liên hệ vốn có ở sự vật, không phụ thuộc vào ý muốn chủ quan"],
+      ["CH2", "Câu 200. Một thiết bị đo mới giúp phát hiện hiện tượng trước đây chưa quan sát được. Ví dụ thể hiện trực tiếp vai trò nào của thực tiễn đối với nhận thức?", "Cung cấp phương tiện, mở rộng khả năng nhận thức"],
+
+      ["CH3", "Câu 1. Theo quan điểm của chủ nghĩa duy vật lịch sử, sản xuất vật chất là gì?", "Quá trình con người sử dụng công cụ lao động tác động vào tự nhiên, tạo ra của cải vật chất đáp ứng nhu cầu"],
+      ["CH3", "Câu 2. Xã hội có các loại hình sản xuất cơ bản nào?", "Sản xuất vật chất, sản xuất tinh thần và sản xuất ra bản thân con người"],
+      ["CH3", "Câu 3. Sản xuất vật chất giữ vị trí nền tảng nào đối với xã hội loài người?", "Là cơ sở của sự tồn tại và phát triển xã hội"],
+      ["CH3", "Câu 4. Trong nhận định của Ph. Ăngghen so sánh loài người với loài vật, hoạt động nào tạo nên khác biệt căn bản?", "Sản xuất ra tư liệu sinh hoạt của mình"],
+      ["CH3", "Câu 5. Khái niệm nào chỉ hoạt động không ngừng sáng tạo ra các giá trị vật chất và tinh thần nhằm thỏa mãn nhu cầu tồn tại và phát triển của con người?", "Sản xuất"],
+      ["CH3", "Câu 6. Khái niệm nào chỉ hai mối quan hệ “song trùng” của nền sản xuất vật chất xã hội?", "Lực lượng sản xuất và quan hệ sản xuất"],
+      ["CH3", "Câu 7. Về cấu trúc, lực lượng sản xuất được tạo nên bởi hai mặt nào?", "Kinh tế - kỹ thuật và kinh tế - xã hội"],
+      ["CH3", "Câu 8. Thực chất của quá trình sản xuất vật chất là quá trình gì?", "Con người thực hiện sự cải biến giới tự nhiên"],
+      ["CH3", "Câu 9. Chọn từ thích hợp điền vào chỗ trống: “............... là sự kết hợp giữa người lao động với tư liệu sản xuất, tạo ra sức sản xuất và năng lực thực tiễn làm biến đổi các đối tượng vật chất của giới tự nhiên theo nhu cầu nhất định của con người và xã hội”.", "Lực lượng sản xuất"],
+      ["CH3", "Câu 10. Một cơ sở đổi mới máy móc và đào tạo người lao động, đồng thời điều chỉnh tổ chức quản lý. Cần phân biệt hai nhóm thay đổi này thế nào?", "Máy móc, năng lực lao động thuộc lực lượng sản xuất; tổ chức quản lý sản xuất thuộc quan hệ sản xuất"],
+      ["CH3", "Câu 11. Cấu trúc của lực lượng sản xuất bao gồm những yếu tố nào?", "Người lao động và tư liệu sản xuất"],
+      ["CH3", "Câu 12. Phạm trù thể hiện mối quan hệ giữa con người và tự nhiên trong quá trình sản xuất là gì?", "Lực lượng sản xuất"],
+      ["CH3", "Câu 13. Phạm trù thể hiện mối quan hệ giữa người với người trong quá trình sản xuất là gì?", "Quan hệ sản xuất"],
+      ["CH3", "Câu 14. Trong cấu trúc lực lượng sản xuất, thành tố nào là hệ thống điều kiện vật chất mà người lao động sử dụng trong sản xuất?", "Tư liệu sản xuất"],
+      ["CH3", "Câu 15. Trong cấu trúc lực lượng sản xuất, thành tố nào là chủ thể sử dụng công cụ và thực hiện quá trình sản xuất?", "Người lao động"],
+      ["CH3", "Câu 16. Chọn câu mô tả khái quát nhất về trình độ phát triển lực lượng sản xuất?", "Trình độ người lao động, công cụ lao động, tổ chức lao động và ứng dụng khoa học trong sản xuất"],
+      ["CH3", "Câu 17. Khái niệm nào chỉ cách thức con người tiến hành sản xuất vật chất ở những giai đoạn lịch sử nhất định?", "Phương thức sản xuất"],
+      ["CH3", "Câu 18. Nhân tố quyết định nhất trong lực lượng sản xuất là nhân tố nào?", "Người lao động"],
+      ["CH3", "Câu 19. Thành tố nào trong tư liệu lao động trực tiếp truyền dẫn sự tác động của người lao động lên đối tượng lao động?", "Công cụ lao động"],
+      ["CH3", "Câu 20. Ngày nay, yếu tố nào đã trở thành lực lượng sản xuất trực tiếp?", "Khoa học"],
+      ["CH3", "Câu 21. Chọn từ thích hợp điền vào chỗ trống: “............ là tổng hợp các mối quan hệ kinh tế - vật chất giữa người với người trong quá trình sản xuất vật chất”.", "Quan hệ sản xuất"],
+      ["CH3", "Câu 22. Theo quan điểm của chủ nghĩa duy vật lịch sử, quan hệ xuất phát, cơ bản, trung tâm của quan hệ sản xuất, có vai trò quyết định các quan hệ khác là gì?", "Quan hệ về sở hữu đối với tư liệu sản xuất"],
+      ["CH3", "Câu 23. Tính chất của lực lượng sản xuất là gì?", "Tính chất cá nhân và tính chất xã hội hóa"],
+      ["CH3", "Câu 24. Theo quan điểm của chủ nghĩa duy vật lịch sử, yếu tố động nhất, cách mạng nhất trong lực lượng sản xuất là yếu tố nào?", "Công cụ lao động"],
+      ["CH3", "Câu 25. Hai cơ sở có máy móc tương tự nhưng chế độ sở hữu tư liệu sản xuất khác nhau, dẫn đến khác biệt về quyền quản lý và phân phối. Điều này minh họa điều gì?", "Quan hệ sở hữu có vai trò quyết định trong kết cấu quan hệ sản xuất"],
+      ["CH3", "Câu 26. Mặt nào trong quan hệ sản xuất có vai trò quyết định trực tiếp đến quy mô, tốc độ, hiệu quả của nền sản xuất?", "Quan hệ về tổ chức và quản lý sản xuất"],
+      ["CH3", "Câu 27. Mặt nào trong quan hệ sản xuất là quan hệ giữa các tập đoàn người trong việc phân phối sản phẩm lao động xã hội, nói lên cách thức và quy mô của cải vật chất mà các tập đoàn người được hưởng?", "Quan hệ về phân phối sản phẩm lao động"],
+      ["CH3", "Câu 28. Theo quan điểm của chủ nghĩa duy vật lịch sử, quan hệ sản xuất tác động trở lại lực lượng sản xuất thông qua yếu tố nào của lực lượng sản xuất?", "Người lao động"],
+      ["CH3", "Câu 29. Quan hệ giữa lực lượng sản xuất và quan hệ sản xuất thể hiện như thế nào?", "Quan hệ sản xuất phải phù hợp với trình độ của lực lượng sản xuất"],
+      ["CH3", "Câu 30. Trong quan hệ giữa lực lượng sản xuất và quan hệ sản xuất, yếu tố nào là nội dung có tính năng động, cách mạng hơn?", "Lực lượng sản xuất là yếu tố thường xuyên biến đổi, phát triển"],
+      ["CH3", "Câu 31. Khi xuất hiện mâu thuẫn gay gắt giữa lực lượng sản xuất và quan hệ sản xuất thì mặt nào sẽ thay đổi?", "Quan hệ sản xuất được thay đổi thông qua những cuộc cải cách và các cuộc cách mạng xã hội"],
+      ["CH3", "Câu 32. Công nghệ thay đổi mạnh nhưng cơ chế quản lý cũ cản trở hợp tác sản xuất. Hướng xử lý phù hợp là gì?", "Điều chỉnh quan hệ tổ chức, quản lý phù hợp trình độ phát triển lực lượng sản xuất"],
+      ["CH3", "Câu 33. Quan hệ sản xuất có vai trò như thế nào đối với lực lượng sản xuất?", "Tác động trở lại"],
+      ["CH3", "Câu 34. Chọn từ thích hợp điền vào chỗ trống: “………… là nội dung của quá trình sản xuất có tính năng động, cách mạng, thường xuyên vận động và phát triển; …………. là hình thức xã hội của quá trình sản xuất, có tính ổn định tương đối”?", "Lực lượng sản xuất/ Quan hệ sản xuất"],
+      ["CH3", "Câu 35. Sự phù hợp của quan hệ sản xuất với lực lượng sản xuất là một trạng thái trong đó quan hệ sản xuất là gì của lực lượng sản xuất?", "Hình thức phát triển"],
+      ["CH3", "Câu 36. Theo quan điểm của chủ nghĩa duy vật lịch sử, trình tự khái quát các phương thức sản xuất trong tiến trình lịch sử nhân loại là gì?", "Cộng sản nguyên thủy - Chiếm hữu nô lệ - Phong kiến - Tư bản chủ nghĩa – Cộng sản chủ nghĩa"],
+      ["CH3", "Câu 37. Trong xã hội xã hội chủ nghĩa, sự phù hợp giữa quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất đòi hỏi tất yếu phải thiết lập chế độ sở hữu nào về tư liệu sản xuất chủ yếu?", "Sở hữu công cộng (công hữu)"],
+      ["CH3", "Câu 38. Trong thực tiễn, muốn phát triển kinh tế phải bắt đầu từ phát triển yếu tố nào?", "Lực lượng sản xuất"],
+      ["CH3", "Câu 39. Đâu là quy luật cơ bản nhất của sự vận động và phát triển xã hội?", "Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất"],
+      ["CH3", "Câu 40. Xét từ quan hệ giữa lực lượng sản xuất và quan hệ sản xuất, cơ sở khách quan của sự tồn tại nhiều hình thức sở hữu ở Việt Nam trong thời kỳ quá độ là gì?", "Trình độ phát triển không đồng đều, đa dạng của lực lượng sản xuất"],
+      ["CH3", "Câu 41. Trong quan hệ sản xuất, quan hệ nào là cội nguồn của bình đẳng hay bất công, bóc lột hay bị bóc lột, giàu có hay nghèo khổ?", "Quan hệ sở hữu đối với tư liệu sản xuất"],
+      ["CH3", "Câu 42. Tư liệu sản xuất là điều kiện vật chất cần thiết để tổ chức sản xuất, bao gồm các yếu tố nào?", "Tư liệu lao động và đối tượng lao động"],
+      ["CH3", "Câu 43. Khái niệm nào bao gồm công cụ lao động và những phương tiện vật chất khác giúp người lao động tác động vào đối tượng lao động?", "Tư liệu lao động"],
+      ["CH3", "Câu 44. Trong thời kỳ quá độ lên chủ nghĩa xã hội, Việt Nam cần làm gì?", "Kết hợp phát triển lực lượng sản xuất với xác lập quan hệ sản xuất phù hợp"],
+      ["CH3", "Câu 45. Cơ sở hạ tầng là gì?", "Toàn bộ những quan hệ sản xuất hợp thành cơ cấu kinh tế của xã hội"],
+      ["CH3", "Câu 46. Cơ sở hạ tầng KHÔNG bao hàm yếu tố nào?", "Quan hệ chính trị giữa các giai cấp trong xã hội"],
+      ["CH3", "Câu 47. Cơ sở hạ tầng của Việt Nam trong thời kỳ quá độ lên chủ nghĩa xã hội được nhận diện bằng đặc điểm nào?", "Gồm nhiều loại quan hệ sản xuất trong nền kinh tế nhiều thành phần, vận động theo định hướng xã hội chủ nghĩa"],
+      ["CH3", "Câu 48. Khi cơ sở hạ tầng biến đổi, bộ phận nào của kiến trúc thượng tầng gắn trực tiếp nhất với kinh tế và thường có xu hướng biến đổi nhanh hơn?", "Chính trị, pháp luật, nhà nước"],
+      ["CH3", "Câu 49. Khi cơ cấu kinh tế thay đổi, các quy định pháp luật cũng phải điều chỉnh cho phù hợp. Xét chiều tác động từ kinh tế đến pháp luật, điều đó thể hiện quan hệ nào?", "Cơ sở hạ tầng quyết định kiến trúc thượng tầng"],
+      ["CH3", "Câu 50. Trong kiến trúc thượng tầng của xã hội có giai cấp, yếu tố cơ bản nhất, có tác động trực tiếp và mạnh mẽ nhất tới cơ sở hạ tầng của xã hội là yếu tố nào?", "Tổ chức nhà nước"],
+      ["CH3", "Câu 51. Yếu tố nào có nhiệm vụ củng cố, hoàn thiện và bảo vệ cơ sở hạ tầng sinh ra nó?", "Kiến trúc thượng tầng"],
+      ["CH3", "Câu 52. Trong xã hội có đối kháng giai cấp, tính đối kháng của kiến trúc thượng tầng thể hiện chủ yếu ở đâu?", "Sự xung đột, đấu tranh về tư tưởng và tổ chức chính trị giữa các giai cấp đối kháng"],
+      ["CH3", "Câu 53. Theo quan điểm của chủ nghĩa duy vật lịch sử, sự tác động của kiến trúc thượng tầng đối với cơ sở hạ tầng là sự tác động như thế nào?", "Có thể diễn ra theo chiều hướng tích cực hoặc tiêu cực"],
+      ["CH3", "Câu 54. Một hệ thống thiết chế bảo vệ quan hệ sở hữu đang thống trị bằng pháp luật và chính sách. Điều đó thể hiện chức năng nào của kiến trúc thượng tầng?", "Củng cố và bảo vệ cơ sở hạ tầng sinh ra nó"],
+      ["CH3", "Câu 55. Theo quan điểm của chủ nghĩa duy vật lịch sử: “Toàn bộ những quan điểm, tư tưởng xã hội với những thiết chế xã hội tương ứng cùng những quan hệ nội tại của thượng tầng hình thành trên một cơ sở hạ tầng nhất định” được gọi là gì?", "Kiến trúc thượng tầng"],
+      ["CH3", "Câu 56. Sự liên hệ và tác động lẫn nhau giữa quan hệ vật chất với quan hệ tinh thần của xã hội được phản ánh trong quy luật nào?", "Biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng của xã hội"],
+      ["CH3", "Câu 57. Khi kiến trúc thượng tầng lạc hậu hơn so với cơ sở hạ tầng, hậu quả đến xã hội cơ bản nhất là gì?", "Kìm hãm sự phát triển của cơ sở hạ tầng, kinh tế"],
+      ["CH3", "Câu 58. Chiều hướng thúc đẩy hay kìm hãm của kiến trúc thượng tầng đối với kinh tế trước hết phụ thuộc vào điều gì?", "Mức độ phù hợp với yêu cầu và quy luật phát triển của cơ sở hạ tầng"],
+      ["CH3", "Câu 59. Một người gọi đường sá và cầu cảng là cơ sở hạ tầng theo nghĩa triết học. Cách phân biệt nào đúng?", "Sai vì cơ sở hạ tầng theo nghĩa triết học là toàn bộ quan hệ sản xuất hợp thành cơ cấu kinh tế"],
+      ["CH3", "Câu 60. Yếu tố nào của hình thái kinh tế – xã hội là nền tảng vật chất – kỹ thuật của xã hội?", "Lực lượng sản xuất"],
+      ["CH3", "Câu 61. Một người chỉ dựa vào tên gọi cơ quan nhà nước để phân biệt bản chất hai chế độ xã hội. Cần bổ sung căn cứ nào?", "Quan hệ sản xuất và cơ sở kinh tế của chế độ xã hội"],
+      ["CH3", "Câu 62. Trong các yếu tố của hình thái kinh tế - xã hội, yếu tố nào tiêu biểu cho bộ mặt tinh thần của đời sống xã hội?", "Kiến trúc thượng tầng"],
+      ["CH3", "Câu 63. Cấu trúc của một hình thái kinh tế - xã hội bao gồm những yếu tố cơ bản nào?", "Lực lượng sản xuất, quan hệ sản xuất và kiến trúc thượng tầng"],
+      ["CH3", "Câu 64. Điền thêm từ vào câu sau và xác định đó là luận điểm của ai: “Sự phát triển của các hình thái kinh tế - xã hội là một quá trình…..”?", "Lịch sử – tự nhiên / C. Mác"],
+      ["CH3", "Câu 65. Nguồn gốc sâu xa của sự vận động và phát triển của các hình thái kinh tế - xã hội là gì?", "Mâu thuẫn giữa lực lượng sản xuất và quan hệ sản xuất"],
+      ["CH3", "Câu 66. Bản chất của việc “bỏ qua” một hay vài hình thái kinh tế - xã hội cốt lõi là gì?", "Là sự tăng trưởng nhảy vọt của lực lượng sản xuất"],
+      ["CH3", "Câu 67. Giá trị khoa học bền vững của học thuyết hình thái kinh tế - xã hội trước hết thể hiện ở chỗ nào?", "Phát hiện quy luật khách quan của sự phát triển xã hội loài người"],
+      ["CH3", "Câu 68. Trong điều kiện Việt Nam, việc “bỏ qua” hình thái kinh tế – xã hội tư bản chủ nghĩa được hiểu đúng nhất là gì?", "Bỏ qua việc xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng tư bản chủ nghĩa, đồng thời tiếp thu thành tựu văn minh nhân loại"],
+      ["CH3", "Câu 69. Giá trị lý luận học thuyết hình thái kinh tế - xã hội của C. Mác là gì?", "Cơ sở khoa học để đấu tranh bác bỏ các quan điểm thù địch, sai trái, phiến diện về xã hội"],
+      ["CH3", "Câu 70. Trong bốn đặc trưng của giai cấp thì đặc trưng nào giữ vai trò chi phối các đặc trưng khác?", "Khác nhau về quan hệ sở hữu tư liệu sản xuất xã hội"],
+      ["CH3", "Câu 71. Thực chất của quan hệ giai cấp trong các xã hội có đối kháng giai cấp là gì?", "Quan hệ giữa bóc lột và bị bóc lột"],
+      ["CH3", "Câu 72. Nguồn gốc trực tiếp của sự ra đời giai cấp trong xã hội là gì?", "Do sự xuất hiện chế độ tư hữu về tư liệu sản xuất"],
+      ["CH3", "Câu 73. Nguồn gốc sâu xa của sự ra đời giai cấp trong xã hội là gì?", "Do sự phát triển lực lượng sản xuất"],
+      ["CH3", "Câu 74. Theo quan điểm của chủ nghĩa duy vật lịch sử, giai cấp là những tập đoàn người to lớn có sự phân biệt về vấn đề gì?", "Địa vị của họ trong một hệ thống sản xuất xã hội nhất định trong lịch sử"],
+      ["CH3", "Câu 75. Đấu tranh giai cấp biểu hiện về mặt xã hội là mâu thuẫn nào?", "Mâu thuẫn giữa các giai cấp có lợi ích đối lập nhau"],
+      ["CH3", "Câu 76. Trong xã hội có đối kháng giai cấp, đấu tranh giai cấp giữ vai trò nào?", "Một động lực quan trọng của sự phát triển xã hội"],
+      ["CH3", "Câu 77. Câu nào đúng theo quan điểm chủ nghĩa duy vật lịch sử?", "Chỉ có giai cấp nắm quyền sở hữu tư liệu sản xuất chủ yếu mới có thể làm cho hệ tư tưởng của nó trở thành hệ tư tưởng thống trị trong xã hội"],
+      ["CH3", "Câu 78. Phương án nào khái quát mục tiêu cơ bản của đấu tranh giai cấp ở Việt Nam trong thời kỳ quá độ lên chủ nghĩa xã hội?", "Thực hiện mục tiêu độc lập dân tộc và chủ nghĩa xã hội, dân giàu, nước mạnh, dân chủ, công bằng, văn minh"],
+      ["CH3", "Câu 79. Định nghĩa giai cấp được V.I. Lênin trình bày trong tác phẩm nào?", "Sáng kiến vĩ đại"],
+      ["CH3", "Câu 80. Công nhân đấu tranh yêu cầu tăng tiền lương và cải thiện điều kiện lao động. Xét mục tiêu trực tiếp, đây là hình thức đấu tranh nào?", "Kinh tế"],
+      ["CH3", "Câu 81. Đấu tranh của quần chúng nhân dân trên lĩnh vực đời sống tinh thần nhằm làm cho quần chúng nhân dân nhận thức được địa vị giai cấp của mình là đấu tranh trên lĩnh vực nào?", "Tư tưởng"],
+      ["CH3", "Câu 82. Đấu tranh có tổ chức của quần chúng nhân dân nhằm chống lại quyền lực chính trị của cả giai cấp thống trị, thay thế chế độ kinh tế - xã hội hiện hành bằng một chế độ kinh tế -xã hội khác tiến bộ hơn là đấu tranh trên lĩnh vực nào?", "Chính trị"],
+      ["CH3", "Câu 83. Giai cấp là một phạm trù kinh tế - xã hội, giai cấp có tính chất gì?", "Tính lịch sử"],
+      ["CH3", "Câu 84. Giai cấp xuất hiện bắt đầu từ hình thái kinh tế - xã hội nào?", "Chiếm hữu nô lệ"],
+      ["CH3", "Câu 85. Theo quan điểm triết học Mác – Lênin, kết cấu xã hội – giai cấp do yếu tố nào quy định?", "Trình độ phát triển của phương thức sản xuất"],
+      ["CH3", "Câu 86. Giai cấp cơ bản là gì?", "Gắn với phương thức sản xuất thống trị"],
+      ["CH3", "Câu 87. Mục đích cao nhất mà một cuộc đấu tranh giai cấp cần đạt được là gì?", "Giải phóng lực lượng sản xuất khỏi sự kìm hãm của quan hệ sản xuất đã lỗi thời, phát triển lực lượng sản xuất và phát triển xã hội"],
+      ["CH3", "Câu 88. Trong đấu tranh giai cấp, cơ sở quan trọng nhất của liên minh giai cấp là gì?", "Sự thống nhất về lợi ích cơ bản"],
+      ["CH3", "Câu 89. Trong xã hội có giai cấp, đấu tranh giai cấp chủ yếu và trước hết là cuộc đấu tranh giữa các lực lượng nào?", "Hai giai cấp cơ bản đại diện cho phương thức sản xuất thống trị"],
+      ["CH3", "Câu 90. Theo quan điểm Triết học Mác – Lênin, khi chưa có chính quyền, hình thức đấu tranh nào là cao nhất trong đấu tranh giai cấp của giai cấp vô sản?", "Đấu tranh chính trị"],
+      ["CH3", "Câu 91. Một tổ chức truyền bá lý luận để công nhân hiểu địa vị và lợi ích giai cấp của mình. Xét mục tiêu trực tiếp, hoạt động này thuộc hình thức đấu tranh nào?", "Tư tưởng"],
+      ["CH3", "Câu 92. Khi chưa có chính quyền, giai cấp vô sản dùng nghị viện để tố cáo chính sách của giai cấp thống trị và đấu tranh giành quyền lực nhà nước. Đây chủ yếu là hình thức đấu tranh nào?", "Đấu tranh chính trị"],
+      ["CH3", "Câu 93. Nhiệm vụ nào trực tiếp bảo vệ thành quả cách mạng và chính quyền nhân dân trong thời kỳ quá độ ở Việt Nam?", "Bảo vệ Tổ Quốc, bảo vệ chế độ xã hội chủ nghĩa, bảo vệ chính quyền nhân dân"],
+      ["CH3", "Câu 94. Trong điều kiện đấu tranh giai cấp hiện nay, nhiệm vụ trung tâm, xuyên suốt của thời kỳ quá độ lên chủ nghĩa xã hội ở nước ta là gì?", "Phát triển kinh tế, tạo lập cơ sở vật chất – kỹ thuật để xây dựng thành công chủ nghĩa xã hội"],
+      ["CH3", "Câu 95. Sắp xếp các hình thức cộng đồng người theo trình độ từ thấp đến cao?", "Thị tộc – Bộ lạc – Bộ tộc – Dân tộc"],
+      ["CH3", "Câu 96. Hình thức cộng đồng nào là cao nhất và phổ biến nhất của xã hội loài người hiện nay?", "Dân tộc"],
+      ["CH3", "Câu 97. Thiết chế xã hội đầu tiên, hình thức cộng đồng sớm nhất của loài người là gì?", "Thị tộc"],
+      ["CH3", "Câu 98. Về tổ chức xã hội, ai là người điều hành công việc chung của thị tộc?", "Tù trưởng, tộc trưởng, lãnh tụ quân sự"],
+      ["CH3", "Câu 99. Trong lịch sử phát triển các hình thức cộng đồng người, hai hình thức nào hình thành trên cơ sở quan hệ huyết thống?", "Thị tộc và Bộ lạc"],
+      ["CH3", "Câu 100. Về tổ chức xã hội, ai là người điều hành công việc chung của bộ tộc?", "Nhà nước"],
+      ["CH3", "Câu 101. Hình thức cộng đồng nào sau đây trong lịch sử được hình thành dựa trên những mối liên hệ kinh tế, về lãnh thổ và văn hóa?", "Bộ tộc"],
+      ["CH3", "Câu 102. Dân tộc KHÔNG có đặc trưng nào sau đây?", "Có chung nguồn gốc tổ tiên"],
+      ["CH3", "Câu 103. Đặc trưng nào để phân biệt dân tộc – Quốc gia với các dân tộc – Tộc người (dân tộc thiểu số hay dân tộc đa số)?", "Có một nhà nước và pháp luật thống nhất"],
+      ["CH3", "Câu 104. Ở Châu Âu, dân tộc hình thành theo phương thức chủ yếu nào?", "Chủ yếu gắn với sự phát triển của chủ nghĩa tư bản, thị trường dân tộc và quá trình thống nhất lãnh thổ"],
+      ["CH3", "Câu 105. Dân tộc Việt Nam được hình thành theo phương thức chủ yếu nào?", "Dân tộc được hình thành từ nhu cầu dựng nước và giữ nước, gắn quá trình đấu tranh chống giặc ngoại xâm, cải tạo thiên nhiên và bảo vệ nền văn hóa dân tộc"],
+      ["CH3", "Câu 106. Theo quan điểm của Triết học Mác – Lênin, chọn phương án đúng về sự tồn tại của giai cấp và dân tộc?", "Giai cấp có trước dân tộc, khi giai cấp mất đi, dân tộc vẫn còn tồn tại lâu dài"],
+      ["CH3", "Câu 107. Trong quan hệ giữa giai cấp và dân tộc ở xã hội có giai cấp, vai trò của quan hệ giai cấp thể hiện như thế nào?", "Chi phối tính chất và khuynh hướng phát triển của dân tộc, đồng thời chịu tác động trở lại của quan hệ dân tộc"],
+      ["CH3", "Câu 108. Đối với một dân tộc đang bị áp bức, quan hệ giữa giải phóng dân tộc và giải phóng giai cấp được hiểu thế nào?", "Giải phóng dân tộc là điều kiện, tiền đề quan trọng cho giải phóng giai cấp; hai nhiệm vụ có quan hệ biện chứng"],
+      ["CH3", "Câu 109. Nhân loại được hình thành trên cơ sở của việc thiết lập những quan hệ giữa các thành viên, những tập đoàn và những cộng đồng trở nên một thể thống nhất. Cơ sở của sự thống nhất nhân loại do yếu tố nào quyết định?", "Bản chất người của từng cá thể và của cả cộng đồng"],
+      ["CH3", "Câu 110. Theo quan điểm của chủ nghĩa Mác – Lênin, mối quan hệ giữa giai cấp, dân tộc và nhân loại được hiểu như thế nào?", "Lợi ích nhân loại không tách rời với lợi ích giai cấp, lợi ích dân tộc và bị chi phối bởi lợi ích giai cấp và dân tộc"],
+      ["CH3", "Câu 111. Theo quan điểm của chủ nghĩa Mác – Lênin, sự tác động của nhân loại đến dân tộc và giai cấp được thể hiện?", "Tạo ra những điều kiện thuận lợi cho cuộc đấu tranh giải phóng dân tộc và giai cấp"],
+      ["CH3", "Câu 112. Vấn đề dân tộc trong thời kỳ quá độ lên chủ nghĩa xã hội có đặc điểm?", "Tồn tại lâu dài và cần giải quyết đúng đắn"],
+      ["CH3", "Câu 113. Theo quan điểm chủ nghĩa Mác - Lênin, mối quan hệ giai cấp - dân tộc - nhân loại mang tính chất gì?", "Lịch sử - cụ thể"],
+      ["CH3", "Câu 114. Theo chủ nghĩa duy vật lịch sử, nhà nước ra đời khi xã hội có điều kiện nào?", "Mâu thuẫn giai cấp phát triển đến mức không thể điều hòa"],
+      ["CH3", "Câu 115. Theo Ph. Ăngghen, nhà nước có mấy đặc trưng cơ bản?", "3"],
+      ["CH3", "Câu 116. Bản chất của nhà nước là gì?", "Tổ chức chính trị của một giai cấp thống trị về mặt kinh tế nhằm bảo vệ trật tự hiện hành và đàn áp sự phản kháng giai cấp khác"],
+      ["CH3", "Câu 117. Một nhà nước dùng pháp luật bảo vệ cơ sở kinh tế và quyền lực của giai cấp thống trị. Ví dụ minh họa trực tiếp đặc điểm nào?", "Bản chất giai cấp của nhà nước"],
+      ["CH3", "Câu 118. Nguyên nhân sâu xa dẫn đến sự ra đời của nhà nước là gì?", "Sự phát triển lực lượng sản xuất dẫn đến chế độ tư hữu"],
+      ["CH3", "Câu 119. Nguyên nhân trực tiếp dẫn tới xuất hiện của nhà nước?", "Mâu thuẫn giai cấp không thể điều hòa"],
+      ["CH3", "Câu 120. Căn cứ cơ bản để phân biệt các kiểu nhà nước theo chủ nghĩa duy vật lịch sử là gì?", "Bản chất giai cấp, gắn với cơ sở kinh tế mà nhà nước bảo vệ"],
+      ["CH3", "Câu 121. Trong lịch sử xã hội loài người có mấy kiểu nhà nước?", "4"],
+      ["CH3", "Câu 122. Chức năng nào giữ vai trò quyết định, chi phối và định hướng chức năng xã hội của nhà nước?", "Chức năng thống trị chính trị"],
+      ["CH3", "Câu 123. Đặc trưng pháp quyền trong tổ chức và hoạt động của Nhà nước Việt Nam được thể hiện trực tiếp ở yêu cầu nào?", "Tổ chức và hoạt động trong khuôn khổ Hiến pháp, pháp luật, bảo đảm quyền làm chủ của nhân dân"],
+      ["CH3", "Câu 124. Trong xây dựng Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam, cải cách hành chính hướng chủ yếu tới mục tiêu gì?", "Tinh giản bộ máy, nâng cao hiệu lực và hiệu quả hoạt động"],
+      ["CH3", "Câu 125. Hình thức nhà nước quân chủ chủ nô, nhà nước cộng hòa dân chủ chủ nô thuộc kiểu nhà nước nào?", "Nhà nước Chủ nô quý tộc"],
+      ["CH3", "Câu 126. Hình thức nhà nước phong kiến tập quyền và nhà nước nhà nước phong kiến phân quyền thuộc kiểu nhà nước nào?", "Nhà nước phong kiến"],
+      ["CH3", "Câu 127. Xét các kiểu nhà nước trong xã hội có giai cấp, quân chủ lập hiến, cộng hòa đại nghị và cộng hòa tổng thống là những hình thức thường gặp của kiểu nhà nước nào?", "Nhà nước tư sản"],
+      ["CH3", "Câu 128. Trong kiểu nhà nước chủ nô, nhà nước chủ yếu là công cụ thống trị của giai cấp nào?", "Giai cấp chủ nô"],
+      ["CH3", "Câu 129. Trong kiểu nhà nước phong kiến, nhà nước là công cụ thống trị của giai cấp nào?", "Giai cấp địa chủ"],
+      ["CH3", "Câu 130. Trong kiểu nhà nước tư sản, nhà nước là công cụ thống trị của giai cấp nào?", "Giai cấp tư sản"],
+      ["CH3", "Câu 131. Trong kiểu nhà nước vô sản, nhà nước là công cụ thống trị của giai cấp nào?", "Giai cấp vô sản"],
+      ["CH3", "Câu 132. Đâu KHÔNG phải là đặc trưng của nhà nước theo quan điểm chủ nghĩa Mác – Lênin?", "Tổ chức cộng đồng chỉ dựa vào huyết thống, không có quyền lực công tách biệt"],
+      ["CH3", "Câu 133. Nguyên nhân trực tiếp của cách mạng xã hội là gì?", "Do mâu thuẫn gay gắt giữa giai cấp thống trị và bị trị không thể điều hòa"],
+      ["CH3", "Câu 134. Nguyên nhân sâu xa của cách mạng xã hội là gì?", "Do mâu thuẫn gay gắt giữa lực lượng sản xuất và quan hệ sản xuất"],
+      ["CH3", "Câu 135. Theo nghĩa rộng, bản chất của cách mạng xã hội là gì?", "Là sự thay thế hình thái kinh tế - xã hội này bằng hình thái kinh tế - xã hội khác cao hơn"],
+      ["CH3", "Câu 136. Theo nghĩa hẹp, bản chất của cách mạng xã hội là gì?", "Là cuộc đấu tranh lật đổ chính quyền cũ lỗi thời, thiết lập một chính quyền mới tiến bộ hơn"],
+      ["CH3", "Câu 137. Vai trò của cách mạng xã hội đối với sự phát triển xã hội?", "Cách mạng xã hội mở đường cho quá trình xã hội phát triển lên giai đoạn cao hơn"],
+      ["CH3", "Câu 138. Tính chất của mỗi cuộc cách mạng xã hội chịu sự quy định bởi yếu tố nào?", "Mâu thuẫn cơ bản, nhiệm vụ chính trị mà cuộc cách mạng đó phải giải quyết"],
+      ["CH3", "Câu 139. Theo quan điểm triết học Mác - Lênin, trong lực lượng cách mạng, động lực của cách mạng xã hội là gì?", "Những giai cấp có lợi ích gắn bó lâu dài với cách mạng, tích cực, kiên quyết và giữ vai trò quyết định thắng lợi"],
+      ["CH3", "Câu 140. Theo quan điểm triết học Mác - Lênin, đối tượng của cách mạng xã hội được hiểu như thế nào?", "Đó là giai cấp và những lực lượng đối lập cần phải đánh đổ của cách mạng"],
+      ["CH3", "Câu 141. Khái niệm nào thể hiện sự chín muồi của mâu thuẫn giữa lực lượng sản xuất và quan hệ sản xuất, sự phát triển đến đỉnh cao của cuộc đấu tranh giai cấp?", "Tình thế cách mạng"],
+      ["CH3", "Câu 142. Khi điều kiện khách quan và nhân tố chủ quan đã chín muồi, đó là lúc thuận lợi nhất có thể bùng nổ cách mạng, được gọi là gì?", "Thời cơ cách mạng"],
+      ["CH3", "Câu 143. Theo quan điểm Triết học Mác - Lênin, giai cấp lãnh đạo cách mạng xã hội là giai cấp nào?", "Giai cấp có hệ tư tưởng tiến bộ, đại diện cho phương thức sản xuất tiến bộ, quyết định xu hướng phát triển xã hội"],
+      ["CH3", "Câu 144. Tồn tại xã hội là gì?", "Là sinh hoạt vật chất và những điều kiện sinh hoạt vật chất của xã hội"],
+      ["CH3", "Câu 145. Tồn tại xã hội KHÔNG bao gồm yếu tố nào?", "Tín ngưỡng, tôn giáo"],
+      ["CH3", "Câu 146. Yếu tố nào giữ vai trò quyết định trong tồn tại xã hội?", "Phương thức sản xuất"],
+      ["CH3", "Câu 147. Những tri thức, những quan niệm của con người được hình thành một cách trực tiếp trong các hoạt động trực tiếp hàng ngày nhưng chưa hệ thống hóa, chưa tổng hợp và khái quát hóa được gọi là gì?", "Ý thức xã hội thông thường hay ý thức thường ngày"],
+      ["CH3", "Câu 148. Ý thức xã hội không phụ thuộc vào tồn tại xã hội một cách thụ động mà có tác động tích cực trở lại tồn tại xã hội, đó là sự thể hiện điều gì của ý thức xã hội?", "Tính độc lập tương đối của ý thức xã hội"],
+      ["CH3", "Câu 149. Xét trình độ phản ánh, những tri thức đã được hệ thống hóa, khái quát thành các khái niệm, phạm trù, quy luật thuộc cấp độ nào?", "Ý thức lý luận"],
+      ["CH3", "Câu 150. Loại hình ý thức nào có khả năng dự báo có cơ sở những xu hướng chưa trở thành hiện thực nhờ nhận thức được quy luật khách quan?", "Ý thức khoa học"],
+      ["CH3", "Câu 151. Toàn bộ tư tưởng, tình cảm, tâm trạng, thói quen, nếp sống, nếp nghĩ, phong tục, tập quán.... của một người, một bộ phận xã hội hay của toàn thể xã hội hình thành dưới tác động trực tiếp của cuộc sống hàng ngày của họ và phản ánh cuộc sống đó được gọi là gì?", "Tâm lý xã hội"],
+      ["CH3", "Câu 152. Hệ thống quan điểm, tư tưởng về chính trị, pháp luật, triết học, đạo đức, nghệ thuật, tôn giáo được khái quát hóa từ kinh nghiệm xã hội và phản ánh lợi ích của những lực lượng xã hội nhất định được gọi là gì?", "Hệ tư tưởng"],
+      ["CH3", "Câu 153. Theo chủ nghĩa duy vật lịch sử, mối quan hệ giữa tồn tại xã hội và ý thức xã hội được xác định như thế nào?", "Tồn tại xã hội quyết định ý thức xã hội; ý thức xã hội có tính độc lập tương đối và tác động trở lại tồn tại xã hội"],
+      ["CH3", "Câu 154. Đặc điểm của ý thức xã hội thông thường?", "Phản ánh trực tiếp đời sống hằng ngày, đa dạng nhưng chưa được hệ thống hóa thành lý luận"],
+      ["CH3", "Câu 155. Đặc điểm của ý thức tôn giáo?", "Phản ánh hư ảo những lực lượng tự nhiên và xã hội đang chi phối con người"],
+      ["CH3", "Câu 156. Theo quan điểm triết học Mác - Lênin, hình thái ý thức nào thể hiện trực tiếp và rõ nhất lợi ích giai cấp?", "Ý thức chính trị"],
+      ["CH3", "Câu 157. Một chương trình hành động nêu mục tiêu, lợi ích và quan điểm về tổ chức quyền lực của một giai cấp. Nội dung này thuộc hình thái ý thức nào?", "Ý thức chính trị"],
+      ["CH3", "Câu 158. Theo quan điểm triết học Mác - Lênin, hình thái ý thức nào phản ánh các mối quan hệ kinh tế của xã hội bằng ngôn ngữ pháp luật và có mối quan hệ chặt chẽ với ý thức chính trị?", "Ý thức pháp quyền"],
+      ["CH3", "Câu 159. Theo quan điểm triết học Mác - Lênin, toàn bộ những quan niệm về thiện, ác, tốt, xấu, lương tâm, trách nhiệm... và những quy tắc đánh giá, những chuẩn mực điều chỉnh hành vi cùng cách ứng xử giữa cá nhân với nhau và giữa cá nhân với xã hội được gọi là gì?", "Ý thức đạo đức"],
+      ["CH3", "Câu 160. Theo quan điểm triết học Mác - Lênin, hình thái ý thức nào phản ánh thế giới bằng hình tượng nghệ thuật?", "Ý thức nghệ thuật"],
+      ["CH3", "Câu 161. Khi gặp thiên tai, một nhóm giải thích đó là sự trừng phạt của lực lượng siêu nhiên. Cách phản ánh ấy thuộc hình thái ý thức nào?", "Ý thức tôn giáo"],
+      ["CH3", "Câu 162. Theo quan điểm triết học Mác - Lênin, chức năng “đền bù - hư ảo” là chức năng chủ yếu của hình thái ý thức nào?", "Ý thức tôn giáo"],
+      ["CH3", "Câu 163. Theo quan điểm triết học Mác - Lênin, hình thức đặc biệt và cao nhất của tri thức cũng như của ý thức xã hội là gì?", "Ý thức khoa học"],
+      ["CH3", "Câu 164. Hình thái ý thức nào cung cấp cho con người tri thức về thế giới như một chỉnh thể thông qua việc tổng kết toàn bộ lịch sử phát triển của khoa học và của chính bản thân nó?", "Ý thức triết học"],
+      ["CH3", "Câu 165. Theo quan điểm chủ nghĩa duy vật lịch sử, con người được hiểu là gì?", "Thực thể sinh học - xã hội"],
+      ["CH3", "Câu 166. Theo quan điểm triết học Mác - Lênin, với tư cách là một bộ phận đặc biệt, quan trọng của giới tự nhiên, điểm khác biệt rất quan trọng giữa con người và các thực thể sinh học khác là gì?", "Con người có thể biến đổi giới tự nhiên và chính bản thân mình, dựa trên các quy luật khách quan"],
+      ["CH3", "Câu 167. Theo quan điểm triết học Mác - Lênin, hoạt động xã hội quan trọng nhất của con người là hoạt động nào?", "Lao động sản xuất"],
+      ["CH3", "Câu 168. Theo quan điểm của triết học Mác - Lênin, điều kiện tiên quyết, chủ yếu quyết định sự hình thành và phát triển con người cả về phương diện sinh học lẫn xã hội là gì?", "Lao động"],
+      ["CH3", "Câu 169. Chọn mệnh đề đúng theo quan điểm của chủ nghĩa duy vật lịch sử?", "Con người vừa là chủ thể của lịch sử, vừa là sản phẩm của lịch sử"],
+      ["CH3", "Câu 170. Trong tính hiện thực của nó, bản chất con người là gì?", "Tổng hòa những quan hệ xã hội"],
+      ["CH3", "Câu 171. Theo cách giải thích của chủ nghĩa Mác, nguyên nhân xã hội cơ bản của lao động bị tha hóa trong chủ nghĩa tư bản là gì?", "Chế độ tư hữu tư bản chủ nghĩa về tư liệu sản xuất"],
+      ["CH3", "Câu 172. Cơ sở quan trọng của hiện tượng tha hóa con người mà C. Mác tập trung phân tích trong xã hội tư bản là gì?", "Lao động bị tha hóa"],
+      ["CH3", "Câu 173. Một biểu hiện quan trọng của sự tha hóa lao động trong xã hội hiện đại là gì?", "Người lao động bị biến thành “bộ phận của máy móc” trong dây chuyền công nghệ"],
+      ["CH3", "Câu 174. Trong xã hội tư bản, sự tha hóa của con người còn bắt nguồn từ yếu tố nào ngoài lao động?", "Sự tha hóa của chính trị, tư tưởng và các thiết chế xã hội"],
+      ["CH3", "Câu 175. Theo quan điểm triết học Mác - Lênin, tha hóa con người được đẩy lên cao nhất trong xã hội nào?", "Xã hội tư bản chủ nghĩa"],
+      ["CH3", "Câu 176. Theo quan điểm của chủ nghĩa duy vật lịch sử, nội dung quan trọng hàng đầu trong việc giải phóng con người là gì?", "Đấu tranh thay thế chế độ tư hữu tư bản chủ nghĩa về tư liệu sản xuất và giải phóng con người về chính trị"],
+      ["CH3", "Câu 177. Theo quan điểm triết học Mác - Lênin, nội dung có ý nghĩa then chốt trong việc giải phóng con người là gì?", "Khắc phục tha hóa của con người và lao động, làm cho lao động sáng tạo trở thành chức năng thực sự của con người"],
+      ["CH3", "Câu 178. Câu nói sau của nhà triết gia nào: “Trong tính hiện thực của nó, bản chất của con người là tổng hòa những quan hệ xã hội”?", "C. Mác"],
+      ["CH3", "Câu 179. Theo quan điểm của triết học Mác - Lênin, đặc điểm nào thể hiện tính chủ động của con người trong quan hệ với giới tự nhiên?", "Biết chế tạo và sử dụng công cụ lao động để cải biến tự nhiên"],
+      ["CH3", "Câu 180. Giải phóng con người theo quan điểm Mác - Lênin trước hết gắn liền trực tiếp với việc giải phóng phương diện nào?", "Lao động và điều kiện lao động"],
+      ["CH3", "Câu 181. Một chương trình hỗ trợ người dân kết hợp chăm sóc sức khỏe với giáo dục và tạo việc làm. Cách tiếp cận này phù hợp với quan niệm nào về con người?", "Con người là thực thể sinh học - xã hội"],
+      ["CH3", "Câu 182. Theo quan điểm triết học Mác - Lênin, vì sao không thể giải phóng xã hội nếu không giải phóng từng cá nhân?", "Vì cá nhân là chủ thể trực tiếp của mọi hoạt động xã hội"],
+      ["CH3", "Câu 183. Theo quan điểm triết học Mác - Lênin, con người vừa là sản phẩm của lịch sử, vừa có vai trò gì?", "Chủ thể cải tạo hoàn cảnh và lịch sử"],
+      ["CH3", "Câu 184. Theo quan điểm của chủ nghĩa duy vật lịch sử, lực lượng quyết định đến sự phát triển của lịch sử là lực lượng nào?", "Quần chúng nhân dân"],
+      ["CH3", "Câu 185. Vai trò tích cực của lãnh tụ đối với sự phát triển xã hội thể hiện rõ nhất ở điểm nào?", "Tổ chức, định hướng và thúc đẩy phong trào quần chúng phù hợp quy luật khách quan"],
+      ["CH3", "Câu 186. Theo quan điểm của chủ nghĩa Mác - Lênin, mối quan hệ giữa lãnh tụ và quần chúng nhân dân là gì?", "Quan hệ thống nhất biện chứng"],
+      ["CH3", "Câu 187. Theo quan điểm triết học Mác - Lênin, lực lượng căn bản, chủ chốt trong quần chúng nhân dân là ai?", "Những người lao động sản xuất ra của cải vật chất và tinh thần cho xã hội"],
+      ["CH3", "Câu 188. Theo quan điểm triết học Mác - Lênin, lực lượng cơ bản của xã hội, sản xuất ra toàn bộ của cải vật chất, là tiền đề và cơ sở cho sự tồn tại, vận động và phát triển của mọi xã hội trong mọi thời kỳ lịch sử là ai?", "Quần chúng nhân dân"],
+      ["CH3", "Câu 189. Một dự án cộng đồng thành công nhờ người dân tham gia đề xuất, lao động và giám sát. Điều này minh họa điều gì?", "Quần chúng nhân dân là chủ thể hoạt động thực tiễn, có vai trò quyết định đối với tiến trình xã hội"],
+      ["CH3", "Câu 190. Theo triết học Mác - Lênin, lực lượng nào tham gia sáng tạo, gạn lọc, lưu giữ và truyền bá các giá trị tinh thần của xã hội?", "Quần chúng nhân dân"],
+      ["CH3", "Câu 191. Theo quan điểm triết học Mác - Lênin, lãnh tụ xuất hiện từ đâu?", "Từ thực tiễn phong trào quần chúng nhân dân trong những điều kiện lịch sử nhất định"],
+      ["CH3", "Câu 192. Theo quan điểm triết học Mác - Lênin, lãnh tụ giữ vai trò gì trong lịch sử?", "Thúc đẩy hoặc kìm hãm sự phát triển xã hội"],
+      ["CH3", "Câu 193. Một người cho rằng chỉ cần một lãnh tụ tài giỏi thì không cần sự tham gia của nhân dân. Ý kiến này như thế nào?", "Sai vì vai trò lãnh tụ chỉ phát huy trong mối quan hệ với hoạt động của quần chúng"],
+      ["CH3", "Câu 194. Vì sao cần đánh giá vai trò lãnh tụ trong những điều kiện lịch sử cụ thể?", "Vì lãnh tụ có thể thúc đẩy hoặc kìm hãm phong trào tùy sự phù hợp giữa hoạt động của họ với yêu cầu khách quan"],
+      ["CH3", "Câu 195. Theo quan điểm triết học Mác - Lênin, yếu tố nào là cầu nối, liên kết, là mắt xích quyết định, là động lực để quần chúng nhân dân và lãnh tụ thống nhất ý chí và hành động?", "Lợi ích"],
+      ["CH3", "Câu 196. Theo quan điểm triết học Mác - Lênin, mối quan hệ giữa quần chúng nhân dân và lãnh tụ thể hiện như thế nào?", "Quần chúng nhân dân là lực lượng quyết định sự phát triển của lịch sử; lãnh tụ là người dẫn dắt, định hướng, tổ chức phong trào"],
+      ["CH3", "Câu 197. Quan niệm về con người của Chủ tịch Hồ Chí Minh được cụ thể hóa trên phương diện nào?", "Cá nhân, cộng đồng, giai cấp, dân tộc, nhân loại"],
+      ["CH3", "Câu 198. Trong tư tưởng Hồ Chí Minh, điểm xuất phát cho các tư tưởng về giải phóng dân tộc, giải phóng giai cấp và nhân dân lao động là gì?", "Độc lập, tự do cho dân tộc"],
+      ["CH3", "Câu 199. Nghị quyết Hội nghị lần thứ năm Ban Chấp hành Trung ương Đảng khóa VIII về xây dựng và phát triển nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc nêu mấy nhóm đức tính cơ bản của con người Việt Nam?", "5 nhóm phẩm chất"],
+      ["CH3", "Câu 200. Một địa phương đánh giá phát triển chỉ bằng sản lượng mà bỏ qua sức khỏe, học tập và mức sống của người dân. Theo quan điểm phát triển con người toàn diện của Đảng Cộng sản Việt Nam, cần điều chỉnh thế nào?", "Kết hợp tăng trưởng với phát triển con người"]
+    ];
+
+    const CHAPTER_NAMES = {
+      CH1: "Chương 1: Khái luận Triết học",
+      CH2: "Chương 2: Chủ nghĩa duy vật biện chứng",
+      CH3: "Chương 3: Chủ nghĩa duy vật lịch sử"
+    };
+
+    // Thu thập pool đáp án nhiễu theo chương và toàn bộ để tạo 4 lựa chọn hợp lý
+    const allAnswersPool = Array.from(new Set(RAW_DATA.map(item => item[2])));
+    const chapterAnswersPool = {
+      CH1: Array.from(new Set(RAW_DATA.filter(i => i[0] === "CH1").map(i => i[2]))),
+      CH2: Array.from(new Set(RAW_DATA.filter(i => i[0] === "CH2").map(i => i[2]))),
+      CH3: Array.from(new Set(RAW_DATA.filter(i => i[0] === "CH3").map(i => i[2])))
+    };
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickDistractors(chapter, correctAnswer, count = 3) {
+      const sameChapter = shuffleArray(
+        chapterAnswersPool[chapter].filter(ans => ans !== correctAnswer)
+      );
+      const chosen = sameChapter.slice(0, count);
+      if (chosen.length < count) {
+        const fallback = shuffleArray(
+          allAnswersPool.filter(ans => ans !== correctAnswer && !chosen.includes(ans))
+        );
+        while (chosen.length < count && fallback.length) {
+          chosen.push(fallback.pop());
+        }
+      }
+      return chosen;
+    }
+
+    let questions = RAW_DATA.map(([chapter, prompt, correct], index) => {
+      const distractors = pickDistractors(chapter, correct, 3);
+      const options = shuffleArray([correct, ...distractors]);
+      return {
+        id: `q_${index}`,
+        chapter,
+        prompt,
+        correct,
+        options,
+        userAnswer: null
+      };
+    });
+
+    let activeQuestions = [];
+    let isSubmitted = false;
+    let onlyWrongView = false;
+
+    const quizContainer = document.getElementById("quizContainer");
+    const chapterFilter = document.getElementById("chapterFilter");
+    const modeFilter = document.getElementById("modeFilter");
+    const answeredCountEl = document.getElementById("answeredCount");
+    const summaryBanner = document.getElementById("summaryBanner");
+    const scoreTitleEl = document.getElementById("scoreTitle");
+    const scoreDetailEl = document.getElementById("scoreDetail");
+
+    function updateAnsweredCount() {
+      const count = activeQuestions.filter(q => q.userAnswer !== null).length;
+      answeredCountEl.textContent = `Đã chọn: ${count} / ${activeQuestions.length}`;
+    }
+
+    function buildActiveQuestions() {
+      const ch = chapterFilter.value;
+      const mode = modeFilter.value;
+      let list = ch === "ALL" ? questions.slice() : questions.filter(q => q.chapter === ch);
+      if (mode === "SHUFFLE") {
+        list = shuffleArray(list);
+      }
+      activeQuestions = list;
+      isSubmitted = false;
+      onlyWrongView = false;
+      summaryBanner.classList.remove("show");
+      renderQuiz();
+      updateAnsweredCount();
+    }
+
+    function renderQuiz() {
+      quizContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      const listToRender = (isSubmitted && onlyWrongView)
+        ? activeQuestions.filter(q => q.userAnswer !== q.correct)
+        : activeQuestions;
+
+      if (listToRender.length === 0) {
+        quizContainer.innerHTML = `
+          <div class="question-card" style="text-align:center;padding:28px;">
+            <div style="font-size:1.1rem;font-weight:700;color:var(--right-text);">
+              Không có câu nào bị sai trong phần bài làm này!
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      listToRender.forEach((q, idx) => {
+        const isWrong = isSubmitted && (q.userAnswer !== q.correct);
+        const card = document.createElement("div");
+        card.className = "question-card" + (isWrong ? " wrong-card" : "");
+        card.id = `card_${q.id}`;
+
+        const meta = document.createElement("div");
+        meta.className = "question-meta";
+        meta.textContent = `${CHAPTER_NAMES[q.chapter]}${isWrong ? " • SAI (MÀU HỒNG)" : ""}`;
+        card.appendChild(meta);
+
+        const qText = document.createElement("div");
+        qText.className = "question-text";
+        qText.textContent = `${idx + 1}. ${q.prompt}`;
+        card.appendChild(qText);
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        q.options.forEach((opt, optIdx) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+
+          if (isSubmitted) {
+            if (opt === q.correct) {
+              label.classList.add("correct-choice");
+            }
+            if (q.userAnswer === opt && opt !== q.correct) {
+              label.classList.add("user-wrong");
+            }
+          }
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = q.id;
+          radio.value = opt;
+          radio.checked = q.userAnswer === opt;
+          radio.disabled = isSubmitted;
+
+          radio.addEventListener("change", () => {
+            q.userAnswer = opt;
+            updateAnsweredCount();
+          });
+
+          const span = document.createElement("span");
+          span.textContent = `${letters[optIdx]}. ${opt}`;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          optionsDiv.appendChild(label);
+        });
+
+        card.appendChild(optionsDiv);
+
+        if (isSubmitted) {
+          const fb = document.createElement("div");
+          if (q.userAnswer === q.correct) {
+            fb.className = "feedback right";
+            fb.textContent = "Chính xác!";
+          } else {
+            fb.className = "feedback wrong";
+            const chosenText = q.userAnswer ? q.userAnswer : "(Chưa chọn đáp án)";
+            fb.textContent = `Sai rồi! Bạn chọn: ${chosenText} — Đáp án đúng là: ${q.correct}`;
+          }
+          card.appendChild(fb);
+        }
+
+        quizContainer.appendChild(card);
+      });
+    }
+
+    function submitQuiz() {
+      isSubmitted = true;
+      onlyWrongView = false;
+
+      const total = activeQuestions.length;
+      const correctCount = activeQuestions.filter(q => q.userAnswer === q.correct).length;
+      const wrongCount = total - correctCount;
+      const score10 = total > 0 ? ((correctCount / total) * 10).toFixed(2) : "0.00";
+
+      scoreTitleEl.textContent = `Kết quả: ${correctCount}/${total} câu đúng • Điểm thang 10: ${score10}`;
+      scoreDetailEl.textContent = wrongCount > 0
+        ? `Có ${wrongCount} câu sai được tô màu hồng bên dưới để bạn xem lại.`
+        : "Tuyệt vời! Bạn làm đúng toàn bộ các câu hỏi.";
+
+      summaryBanner.classList.add("show");
+      renderQuiz();
+      summaryBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetQuiz() {
+      questions.forEach(q => {
+        q.userAnswer = null;
+        q.options = shuffleArray([q.correct, ...pickDistractors(q.chapter, q.correct, 3)]);
+      });
+      buildActiveQuestions();
+    }
+
+    chapterFilter.addEventListener("change", buildActiveQuestions);
+    modeFilter.addEventListener("change", buildActiveQuestions);
+    document.getElementById("resetBtn").addEventListener("click", resetQuiz);
+    document.getElementById("submitTopBtn").addEventListener("click", submitQuiz);
+    document.getElementById("submitBottomBtn").addEventListener("click", submitQuiz);
+
+    document.getElementById("showAllBtn").addEventListener("click", () => {
+      onlyWrongView = false;
+      renderQuiz();
+    });
+
+    document.getElementById("showWrongOnlyBtn").addEventListener("click", () => {
+      onlyWrongView = true;
+      renderQuiz();
+    });
+
+    buildActiveQuestions();
+  </script>
+</body>
+</html>
